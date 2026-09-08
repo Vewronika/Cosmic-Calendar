@@ -6,7 +6,7 @@ namespace AstroPlanner.Domain
 {
     public class SpaceObject
     {
-        public Guid SpaceObjectID { get; set; } = Guid.CreateVersion7();
+        public ulong SpaceObjectID { get; set; }
         public required string Name { get; set; }
         public required ObjectTypes ObjectType { get; set; }
         public double? Magnitude { get; set; }

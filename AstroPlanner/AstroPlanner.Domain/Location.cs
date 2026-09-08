@@ -6,8 +6,8 @@ namespace AstroPlanner.Domain
 {
     public class Location
     {
-        public Guid LocationID { get; set; } = Guid.CreateVersion7();
-        public required Guid UserID { get; set; }
+        public ulong LocationID { get; set; }
+        public required ulong UserID { get; set; }
         public User? User { get; set; }
         public decimal Latitude { get; set; }
         public decimal Longitude { get; set; }

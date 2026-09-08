@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Domain\AstroPlanner.Domain.csproj" />
+    <ProjectReference Include="..\AstroPlanner.Domain\AstroPlanner.Domain.csproj" />
   </ItemGroup>
 
 </Project>
