@@ -83,13 +83,13 @@ namespace AstroPlanner.Infrastructure.Migrations
                         name: "FK_EventObjects_Events_EventID",
                         column: x => x.EventID,
                         principalTable: "Events",
-                        principalColumn: "EventID",
+                        principalColumn: "EventId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_EventObjects_SpaceObjects_SpaceObjectID",
                         column: x => x.SpaceObjectID,
                         principalTable: "SpaceObjects",
-                        principalColumn: "SpaceObjectID",
+                        principalColumn: "SpaceObjectId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -111,7 +111,7 @@ namespace AstroPlanner.Infrastructure.Migrations
                         name: "FK_Locations_Users_UserID",
                         column: x => x.UserID,
                         principalTable: "Users",
-                        principalColumn: "UserID",
+                        principalColumn: "UserId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -129,44 +129,44 @@ namespace AstroPlanner.Infrastructure.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Subscriptions", x => x.SubscriptionID);
-                    table.CheckConstraint("CK_Subscription_EventOrEventType", "([EventID] IS NOT NULL AND [EventType] IS NULL) OR ([EventID] IS NULL AND [EventType] IS NOT NULL)");
+                    table.CheckConstraint("CK_Subscription_EventOrEventType", "([EventId] IS NOT NULL AND [EventType] IS NULL) OR ([EventId] IS NULL AND [EventType] IS NOT NULL)");
                     table.ForeignKey(
                         name: "FK_Subscriptions_Events_EventID",
                         column: x => x.EventID,
                         principalTable: "Events",
-                        principalColumn: "EventID");
+                        principalColumn: "EventId");
                     table.ForeignKey(
                         name: "FK_Subscriptions_Users_UserID",
                         column: x => x.UserID,
                         principalTable: "Users",
-                        principalColumn: "UserID",
+                        principalColumn: "UserId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_EventObjects_EventID",
                 table: "EventObjects",
-                column: "EventID");
+                column: "EventId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_EventObjects_SpaceObjectID",
                 table: "EventObjects",
-                column: "SpaceObjectID");
+                column: "SpaceObjectId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Locations_UserID",
                 table: "Locations",
-                column: "UserID");
+                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Subscriptions_EventID",
                 table: "Subscriptions",
-                column: "EventID");
+                column: "EventId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Subscriptions_UserID",
                 table: "Subscriptions",
-                column: "UserID");
+                column: "UserId");
         }
 
         /// <inheritdoc />

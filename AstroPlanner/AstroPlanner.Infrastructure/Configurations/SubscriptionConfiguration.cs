@@ -12,20 +12,20 @@ namespace AstroPlanner.Infrastructure.Configurations
 
         public void Configure(EntityTypeBuilder<Subscription> builder)
         {
-            builder.HasKey(s => s.SubscriptionID);
+            builder.HasKey(s => s.SubscriptionId);
 
             builder.HasOne(s => s.User)
                 .WithMany(u => u.Subscriptions)
-                .HasForeignKey(s => s.UserID);
+                .HasForeignKey(s => s.UserId);
 
             builder.HasOne(s => s.Event)
                 .WithMany(e => e.Subscriptions)
-                .HasForeignKey(s => s.EventID);
+                .HasForeignKey(s => s.EventId);
                 
 
             builder.ToTable(t => t.HasCheckConstraint(
                 "CK_Subscription_EventOrEventType",
-                "([EventID] IS NOT NULL AND [EventType] IS NULL) OR ([EventID] IS NULL AND [EventType] IS NOT NULL)"
+                "([EventId] IS NOT NULL AND [EventType] IS NULL) OR ([EventId] IS NULL AND [EventType] IS NOT NULL)"
             ));
         }
 

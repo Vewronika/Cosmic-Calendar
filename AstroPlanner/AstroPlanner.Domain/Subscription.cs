@@ -6,10 +6,10 @@ namespace AstroPlanner.Domain
 {
     public class Subscription
     {
-        public ulong SubscriptionID { get; set; }
-        public ulong UserID { get; set; }
+        public ulong SubscriptionId { get; set; }
+        public ulong UserId { get; set; }
         public User? User { get; set; }
-        public ulong? EventID { get; set; }
+        public ulong? EventId { get; set; }
         public Event? Event { get; set; }
         public int NotifyMinutesBefore { get; set; }
         public EventTypes? EventType { get; set; } 

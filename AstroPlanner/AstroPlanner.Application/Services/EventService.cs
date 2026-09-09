@@ -1,6 +1,7 @@
 ﻿using AstroPlanner.Application.DTOs;
 using AstroPlanner.Application.Interfaces.Repositories;
 using AstroPlanner.Application.Interfaces.Services;
+using AstroPlanner.Application.Mappings;
 using AstroPlanner.Domain;
 using System;
 using System.Collections.Generic;
@@ -12,26 +13,11 @@ namespace AstroPlanner.Application.Services
     {
         private readonly IEventRepository _eventRepository;
         public EventService(IEventRepository eventRepository) { _eventRepository = eventRepository; }
-        public async Task<List<EventDTO>> GetUpcomingEventsAsync()
+        public async Task<IReadOnlyList<EventDTO>> GetUpcomingEventsAsync()
         {
-            List<Event> upcomingEvents = await _eventRepository.GetUpcomingEventsAsync();
+            IReadOnlyList<Event> upcomingEvents = await _eventRepository.GetUpcomingEventsAsync();
 
-            List<EventDTO> eventsDTO = new List<EventDTO>(); 
-
-            foreach(Event e in upcomingEvents)
-            {
-                eventsDTO.Add(new EventDTO{
-                    Name = e.Name,
-                    Description = e.Description,
-                    EventType = e.EventType,
-                    StartTime = e.StartTime,
-                    EndTime = e.EndTime,
-                    PeakTime = e.PeakTime,
-                    ///////////////// ADD EVENT OBJECTS 
-                });
-            }
-
-            return eventsDTO;
+            return upcomingEvents.Select(e => e.ToDTO()).ToList();
         }
     }
 }

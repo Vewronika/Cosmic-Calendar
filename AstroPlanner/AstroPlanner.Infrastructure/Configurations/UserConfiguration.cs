@@ -11,13 +11,13 @@ namespace AstroPlanner.Infrastructure.Configurations
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
-            builder.HasKey(u => u.UserID);
+            builder.HasKey(u => u.UserId);
 
             builder.HasIndex(u => u.Email).IsUnique();
 
-            builder.Property(u => u.Name).HasMaxLength(100).IsRequired();
-            builder.Property(u => u.Email).HasMaxLength(320).IsRequired();
-            builder.Property(u => u.PasswordHash).HasMaxLength(500).IsRequired();
+            builder.Property(u => u.Name).HasMaxLength(100);
+            builder.Property(u => u.Email).HasMaxLength(320);
+            builder.Property(u => u.PasswordHash).HasMaxLength(500);
 
         }
     }
