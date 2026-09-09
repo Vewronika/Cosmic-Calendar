@@ -7,7 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace AstroPlanner.Application
 {
-    public static class ServiceCollectionExtension
+    public static class ApplicationCollectionExtension
     {
         extension(IServiceCollection services)
         { 

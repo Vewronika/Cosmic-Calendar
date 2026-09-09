@@ -8,6 +8,7 @@ namespace AstroPlanner.Application.Interfaces.Repositories
 {
     public interface IEventRepository
     {
-        Task<List<Event>> GetUpcomingEventsAsync();
+        Task<IReadOnlyList<Event>> GetUpcomingEventsAsync();
+        //Task<IReadOnlyList<Event>> GetEventsByIdAsync(ulong EventId);
     }
 }

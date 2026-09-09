@@ -8,6 +8,6 @@ namespace AstroPlanner.Application.Interfaces.Services
 {
     public interface IEventService
     {
-        Task<List<EventDTO>> GetUpcomingEventsAsync();
+        Task<IReadOnlyList<EventDTO>> GetUpcomingEventsAsync();
     }
 }

@@ -6,7 +6,7 @@ namespace AstroPlanner.Domain
 {
     public class User
     {
-        public ulong UserID { get; set; }
+        public ulong UserId { get; set; }
         public required string Name { get; set; }
         public required string Email { get; set; }
         public required string PasswordHash { get; set; }

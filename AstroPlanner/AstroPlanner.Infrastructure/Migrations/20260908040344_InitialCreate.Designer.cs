@@ -27,11 +27,11 @@ namespace AstroPlanner.Infrastructure.Migrations
 
             modelBuilder.Entity("AstroPlanner.Domain.Event", b =>
                 {
-                    b.Property<decimal>("EventID")
+                    b.Property<decimal>("EventId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("decimal(20,0)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("EventID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("EventId"));
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
@@ -52,18 +52,18 @@ namespace AstroPlanner.Infrastructure.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("EventID");
+                    b.HasKey("EventId");
 
                     b.ToTable("Events");
                 });
 
             modelBuilder.Entity("AstroPlanner.Domain.EventObject", b =>
                 {
-                    b.Property<decimal>("EventObjectID")
+                    b.Property<decimal>("EventObjectId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("decimal(20,0)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("EventObjectID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("EventObjectId"));
 
                     b.Property<double?>("AltitudeAtPeak")
                         .HasColumnType("float");
@@ -71,31 +71,31 @@ namespace AstroPlanner.Infrastructure.Migrations
                     b.Property<double?>("AzimuthAtPeak")
                         .HasColumnType("float");
 
-                    b.Property<decimal>("EventID")
+                    b.Property<decimal>("EventId")
                         .HasColumnType("decimal(20,0)");
 
                     b.Property<double?>("MagnitudeAtPeak")
                         .HasColumnType("float");
 
-                    b.Property<decimal>("SpaceObjectID")
+                    b.Property<decimal>("SpaceObjectId")
                         .HasColumnType("decimal(20,0)");
 
-                    b.HasKey("EventObjectID");
+                    b.HasKey("EventObjectId");
 
-                    b.HasIndex("EventID");
+                    b.HasIndex("EventId");
 
-                    b.HasIndex("SpaceObjectID");
+                    b.HasIndex("SpaceObjectId");
 
                     b.ToTable("EventObjects");
                 });
 
             modelBuilder.Entity("AstroPlanner.Domain.Location", b =>
                 {
-                    b.Property<decimal>("LocationID")
+                    b.Property<decimal>("LocationId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("decimal(20,0)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("LocationID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("LocationId"));
 
                     b.Property<decimal>("Latitude")
                         .HasPrecision(9, 6)
@@ -109,23 +109,23 @@ namespace AstroPlanner.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("UserID")
+                    b.Property<decimal>("UserId")
                         .HasColumnType("decimal(20,0)");
 
-                    b.HasKey("LocationID");
+                    b.HasKey("LocationId");
 
-                    b.HasIndex("UserID");
+                    b.HasIndex("UserId");
 
                     b.ToTable("Locations");
                 });
 
             modelBuilder.Entity("AstroPlanner.Domain.SpaceObject", b =>
                 {
-                    b.Property<decimal>("SpaceObjectID")
+                    b.Property<decimal>("SpaceObjectId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("decimal(20,0)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("SpaceObjectID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("SpaceObjectId"));
 
                     b.Property<double?>("Declination")
                         .HasColumnType("float");
@@ -149,20 +149,20 @@ namespace AstroPlanner.Infrastructure.Migrations
                     b.Property<double?>("RightAscension")
                         .HasColumnType("float");
 
-                    b.HasKey("SpaceObjectID");
+                    b.HasKey("SpaceObjectId");
 
                     b.ToTable("SpaceObjects");
                 });
 
             modelBuilder.Entity("AstroPlanner.Domain.Subscription", b =>
                 {
-                    b.Property<decimal>("SubscriptionID")
+                    b.Property<decimal>("SubscriptionId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("decimal(20,0)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("SubscriptionID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("SubscriptionId"));
 
-                    b.Property<decimal?>("EventID")
+                    b.Property<decimal?>("EventId")
                         .HasColumnType("decimal(20,0)");
 
                     b.Property<int?>("EventType")
@@ -171,28 +171,28 @@ namespace AstroPlanner.Infrastructure.Migrations
                     b.Property<int>("NotifyMinutesBefore")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("UserID")
+                    b.Property<decimal>("UserId")
                         .HasColumnType("decimal(20,0)");
 
-                    b.HasKey("SubscriptionID");
+                    b.HasKey("SubscriptionId");
 
-                    b.HasIndex("EventID");
+                    b.HasIndex("EventId");
 
-                    b.HasIndex("UserID");
+                    b.HasIndex("UserId");
 
                     b.ToTable("Subscriptions", t =>
                         {
-                            t.HasCheckConstraint("CK_Subscription_EventOrEventType", "([EventID] IS NOT NULL AND [EventType] IS NULL) OR ([EventID] IS NULL AND [EventType] IS NOT NULL)");
+                            t.HasCheckConstraint("CK_Subscription_EventOrEventType", "([EventId] IS NOT NULL AND [EventType] IS NULL) OR ([EventId] IS NULL AND [EventType] IS NOT NULL)");
                         });
                 });
 
             modelBuilder.Entity("AstroPlanner.Domain.User", b =>
                 {
-                    b.Property<decimal>("UserID")
+                    b.Property<decimal>("UserId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("decimal(20,0)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("UserID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<decimal>("UserId"));
 
                     b.Property<bool>("AutoLocation")
                         .HasColumnType("bit");
@@ -209,7 +209,7 @@ namespace AstroPlanner.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("UserID");
+                    b.HasKey("UserId");
 
                     b.ToTable("Users");
                 });
@@ -218,13 +218,13 @@ namespace AstroPlanner.Infrastructure.Migrations
                 {
                     b.HasOne("AstroPlanner.Domain.Event", "Event")
                         .WithMany("EventObjects")
-                        .HasForeignKey("EventID")
+                        .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("AstroPlanner.Domain.SpaceObject", "SpaceObject")
                         .WithMany("EventObjects")
-                        .HasForeignKey("SpaceObjectID")
+                        .HasForeignKey("SpaceObjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -237,7 +237,7 @@ namespace AstroPlanner.Infrastructure.Migrations
                 {
                     b.HasOne("AstroPlanner.Domain.User", "User")
                         .WithMany("Locations")
-                        .HasForeignKey("UserID")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -248,11 +248,11 @@ namespace AstroPlanner.Infrastructure.Migrations
                 {
                     b.HasOne("AstroPlanner.Domain.Event", "Event")
                         .WithMany("Subscriptions")
-                        .HasForeignKey("EventID");
+                        .HasForeignKey("EventId");
 
                     b.HasOne("AstroPlanner.Domain.User", "User")
                         .WithMany("Subscriptions")
-                        .HasForeignKey("UserID")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
