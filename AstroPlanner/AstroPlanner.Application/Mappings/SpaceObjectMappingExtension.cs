@@ -10,10 +10,9 @@ namespace AstroPlanner.Application.Mappings
     {
         public static SpaceObjectDTO ToDTO(this SpaceObject s)
         {
-            if (s == null) throw new ArgumentNullException(nameof(s));
-
             return new SpaceObjectDTO
             {
+                SpaceObjectId = s.SpaceObjectId,
                 Name = s.Name,
                 ObjectType = s.ObjectType,
                 Magnitude = s.Magnitude,

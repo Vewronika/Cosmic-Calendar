@@ -10,10 +10,9 @@ namespace AstroPlanner.Application.Mappings
     {
         public static LocationDTO ToDTO(this Location l)
         {
-            if (l == null) throw new ArgumentNullException(nameof(l));
-
             return new LocationDTO
             {
+                LocationId = l.LocationId,
                 UserId = l.UserId,
                 Latitude = l.Latitude,
                 Longitude = l.Longitude,

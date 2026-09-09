@@ -8,10 +8,9 @@ namespace AstroPlanner.Application.Mappings
     {
         public static SubscriptionDTO ToDTO(this Subscription s)
         {
-            if (s == null) throw new ArgumentNullException(nameof(s));
-
             return new SubscriptionDTO
             {
+                SubscriptionId = s.SubscriptionId,
                 UserId = s.UserId,
                 Event = s.Event?.ToDTO(),
                 NotifyMinutesBefore = s.NotifyMinutesBefore,

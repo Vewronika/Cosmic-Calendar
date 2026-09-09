@@ -13,14 +13,14 @@ namespace AstroPlanner.Infrastructure
 {
     public static class InfrastructureCollectionExtension
     {
-        extension(IServiceCollection services)
+        extension(IServiceCollection services)///////////////////////////
         {
             public IServiceCollection AddInfrastructure(IConfiguration _configuration)
             {
                 services.AddDbContext<AstroPlannerDbContext>(options =>
     options.UseSqlServer(_configuration.GetConnectionString("AstroPlannerDb")));
                 services.AddScoped<IEventRepository, EventRepository>();
-                return services;
+                return services; 
             }
         }
     }

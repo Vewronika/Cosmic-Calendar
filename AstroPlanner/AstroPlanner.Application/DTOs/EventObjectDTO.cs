@@ -7,7 +7,8 @@ namespace AstroPlanner.Application.DTOs
 {
     public class EventObjectDTO
     {
-        public SpaceObjectDTO? SpaceObject { get; set; }
+        public ulong SpaceObjectId { get; set; }
+        public required string Name { get; set; }
         public double? AzimuthAtPeak { get; set; }
         public double? AltitudeAtPeak { get; set; }
         public double? MagnitudeAtPeak { get; set; }

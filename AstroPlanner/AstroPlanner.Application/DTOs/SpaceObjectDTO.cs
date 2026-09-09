@@ -7,6 +7,7 @@ namespace AstroPlanner.Application.DTOs
 {
     public class SpaceObjectDTO
     {
+        public required ulong SpaceObjectId { get; set; }
         public required string Name { get; set; }
         public required ObjectTypes ObjectType { get; set; }
         public double? Magnitude { get; set; }

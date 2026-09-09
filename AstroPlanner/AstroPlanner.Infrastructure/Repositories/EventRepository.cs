@@ -18,6 +18,10 @@ namespace AstroPlanner.Infrastructure.Repositories
         }
         public async Task<IReadOnlyList<Event>> GetUpcomingEventsAsync() 
             => await _context.Events.Where(e => e.StartTime >= DateTime.UtcNow).ToListAsync();
-        
+
+
+        //public async Task<Event> GetEventsByIdAsync(ulong EventId)
+            //=> await _context.Events.Where(e => e.EventId == EventId).FirstOrDefaultAsync();
+
     }
 }

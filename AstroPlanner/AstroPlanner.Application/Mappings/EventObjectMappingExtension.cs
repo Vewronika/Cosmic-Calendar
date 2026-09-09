@@ -13,7 +13,8 @@ namespace AstroPlanner.Application.Mappings
         {
             return new EventObjectDTO
             {
-                SpaceObject = e.SpaceObject.ToDTO(),
+                SpaceObjectId = e.SpaceObject.SpaceObjectId,
+                Name = e.SpaceObject.Name,
                 AzimuthAtPeak = e.AzimuthAtPeak,
                 AltitudeAtPeak = e.AltitudeAtPeak,
                 MagnitudeAtPeak  = e.MagnitudeAtPeak,
