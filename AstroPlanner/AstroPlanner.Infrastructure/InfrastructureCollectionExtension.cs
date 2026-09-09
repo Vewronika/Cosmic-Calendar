@@ -13,8 +13,10 @@ namespace AstroPlanner.Infrastructure
 {
     public static class InfrastructureCollectionExtension
     {
-        extension(IServiceCollection services)///////////////////////////
+        extension(IServiceCollection services)
         {
+
+            //Update to IOptions
             public IServiceCollection AddInfrastructure(IConfiguration _configuration)
             {
                 services.AddDbContext<AstroPlannerDbContext>(options =>
