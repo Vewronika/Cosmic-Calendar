@@ -6,7 +6,7 @@ namespace AstroPlanner.Domain
 {
     public class Event
     {
-        public Guid EventID { get; set; } = Guid.CreateVersion7();
+        public ulong EventID { get; set; }
         public required string Name { get; set; }
         public string? Description { get; set; }
         public EventTypes EventType { get; set; }

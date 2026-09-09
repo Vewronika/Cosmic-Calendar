@@ -14,12 +14,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Application\AstroPlanner.Application.csproj" />
-    <ProjectReference Include="..\Infrastructure\AstroPlanner.Infrastructure.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\" />
+    <ProjectReference Include="..\AstroPlanner.Application\AstroPlanner.Application.csproj" />
+    <ProjectReference Include="..\AstroPlanner.Infrastructure\AstroPlanner.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

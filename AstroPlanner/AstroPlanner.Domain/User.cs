@@ -6,7 +6,7 @@ namespace AstroPlanner.Domain
 {
     public class User
     {
-        public Guid UserID { get; set; } = Guid.CreateVersion7();
+        public ulong UserID { get; set; }
         public required string Name { get; set; }
         public required string Email { get; set; }
         public required string PasswordHash { get; set; }
