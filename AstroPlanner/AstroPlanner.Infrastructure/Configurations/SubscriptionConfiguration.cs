@@ -16,13 +16,12 @@ namespace AstroPlanner.Infrastructure.Configurations
 
             builder.HasOne(s => s.User)
                 .WithMany(u => u.Subscriptions)
-                .HasForeignKey(s => s.UserID)
-                .IsRequired();
+                .HasForeignKey(s => s.UserID);
 
             builder.HasOne(s => s.Event)
                 .WithMany(e => e.Subscriptions)
-                .HasForeignKey(s => s.EventID)
-                .IsRequired(false); // nullable FK — category-level subscriptions have no specific event
+                .HasForeignKey(s => s.EventID);
+                
 
             builder.ToTable(t => t.HasCheckConstraint(
                 "CK_Subscription_EventOrEventType",

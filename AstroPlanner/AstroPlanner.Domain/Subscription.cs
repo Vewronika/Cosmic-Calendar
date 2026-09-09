@@ -15,20 +15,4 @@ namespace AstroPlanner.Domain
         public EventTypes? EventType { get; set; } 
     }
 
-
-    public enum EventTypes
-    {
-        MeteorShower,
-        LunarEclipse,
-        SolarEclipse,
-        PlanetaryAlignment,
-        CometAppearance,
-        Supernova,
-        Conjunction,
-        Occultation,
-        Transit,
-        Equinox,
-        Solstice,
-        LunarPhase,
-    }
 }
