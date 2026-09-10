@@ -19,5 +19,12 @@ namespace AstroPlanner.Application.Services
 
             return upcomingEvents.Select(e => e.ToDTO()).ToList();
         }
+
+        public async Task<EventDTO> GetEventsByIdAsync(ulong EventId)
+        {
+            Event eventById = await _eventRepository.GetEventsByIdAsync(EventId);
+
+            return eventById.ToDTO();
+        }
     }
 }

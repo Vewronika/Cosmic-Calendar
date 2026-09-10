@@ -7,7 +7,7 @@ namespace AstroPlanner.Domain
     public class SpaceObject
     {
         public ulong SpaceObjectId { get; set; }
-        public required string Name { get; set; }
+        public required string SpaceObjectName { get; set; }
         public required ObjectTypes ObjectType { get; set; }
         public double? Magnitude { get; set; }
         public double? Diameter { get; set; }

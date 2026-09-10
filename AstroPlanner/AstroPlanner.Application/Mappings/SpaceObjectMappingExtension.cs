@@ -13,7 +13,7 @@ namespace AstroPlanner.Application.Mappings
             return new SpaceObjectDTO
             {
                 SpaceObjectId = s.SpaceObjectId,
-                Name = s.Name,
+                SpaceObjectName = s.SpaceObjectName,
                 ObjectType = s.ObjectType,
                 Magnitude = s.Magnitude,
                 Diameter = s.Diameter,

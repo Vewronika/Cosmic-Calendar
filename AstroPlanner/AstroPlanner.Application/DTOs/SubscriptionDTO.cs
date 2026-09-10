@@ -9,7 +9,7 @@ namespace AstroPlanner.Application.DTOs
     {
         public required ulong SubscriptionId { get; set; }
         public required ulong UserId { get; set; }
-        public EventDTO? Event { get; set; }
+        public ulong EventId { get; set; }
         public int NotifyMinutesBefore { get; set; }
         public EventTypes? EventType { get; set; }
     }
