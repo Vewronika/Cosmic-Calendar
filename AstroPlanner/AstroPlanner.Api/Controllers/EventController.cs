@@ -25,6 +25,4 @@ namespace AstroPlanner.Api.Controllers
             return Ok(eventById);
         }
     }
-
-
 }

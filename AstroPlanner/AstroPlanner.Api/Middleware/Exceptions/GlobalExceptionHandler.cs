@@ -22,8 +22,6 @@ namespace AstroPlanner.Api.Middleware.Exceptions
 
             var (statusCode, title) = exception switch
             {
-                // EventNotFoundException => (StatusCodes.Status404NotFound, "Resource Not Found"), for custom
-
                 KeyNotFoundException => (StatusCodes.Status404NotFound, "Resource Not Found"),
                 ArgumentException => (StatusCodes.Status400BadRequest, "Bad Request"),
                 _ => (StatusCodes.Status500InternalServerError, "Internal Server Error")
