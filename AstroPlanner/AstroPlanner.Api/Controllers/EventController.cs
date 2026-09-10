@@ -16,5 +16,13 @@ namespace AstroPlanner.Api.Controllers
 
             return Ok(events);
         }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetEventById(ulong id)
+        {
+            EventDTO eventById = await eventService.GetEventsByIdAsync(id);
+
+            return Ok(eventById);
+        }
     }
 }
