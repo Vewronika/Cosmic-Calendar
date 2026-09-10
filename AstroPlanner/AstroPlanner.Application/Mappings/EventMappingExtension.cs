@@ -19,7 +19,7 @@ namespace AstroPlanner.Application.Mappings
                 StartTime = e.StartTime,
                 EndTime = e.EndTime,
                 PeakTime = e.PeakTime,
-                ///////////////// ADD EVENT OBJECTS 
+                EventObjects = e.EventObjects.Select(e => e.ToDTO()).ToList(),
             };
         }
     }

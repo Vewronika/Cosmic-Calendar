@@ -12,7 +12,7 @@ namespace AstroPlanner.Application.Mappings
             {
                 SubscriptionId = s.SubscriptionId,
                 UserId = s.UserId,
-                Event = s.Event?.ToDTO(),
+                EventId = s.Event.EventId,
                 NotifyMinutesBefore = s.NotifyMinutesBefore,
                 EventType = s.EventType
             };

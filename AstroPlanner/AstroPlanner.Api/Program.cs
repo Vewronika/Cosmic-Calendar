@@ -1,8 +1,11 @@
-﻿using AstroPlanner.Application.Interfaces.Repositories;
+﻿using AstroPlanner.Api;
+using AstroPlanner.Api.Middleware;
+using AstroPlanner.Api.Middleware.Exceptions;
+using AstroPlanner.Application;
+using AstroPlanner.Application.Interfaces.Repositories;
 using AstroPlanner.Infrastructure;
 using AstroPlanner.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
-using AstroPlanner.Application;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,8 +15,11 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddApi();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
@@ -23,6 +29,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.UseCors("AllowReactApp");
 
 app.MapControllers();
 
