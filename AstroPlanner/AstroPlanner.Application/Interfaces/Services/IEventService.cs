@@ -10,6 +10,6 @@ namespace AstroPlanner.Application.Interfaces.Services
     {
         Task<IReadOnlyList<EventDTO>> GetUpcomingEventsAsync();
 
-        Task<EventDTO> GetEventsByIdAsync(ulong EventId);
+        Task<EventDTO> GetEventByIdAsync(ulong eventId);
     }
 }
