@@ -21,10 +21,10 @@ namespace AstroPlanner.Application.Services
             return [.. upcomingEvents.Select(e => e.ToDTO())];
         }
 
-        public async Task<EventDTO> GetEventsByIdAsync(ulong EventId)
+        public async Task<EventDTO> GetEventByIdAsync(ulong eventId)
         {
-            Event @event = await _eventRepository.GetEventsByIdAsync(EventId) 
-                ?? throw new KeyNotFoundException($"Event with ID {EventId} was not found.");
+            Event @event = await _eventRepository.GetEventByIdAsync(eventId) 
+                ?? throw new KeyNotFoundException($"Event with ID {eventId} was not found.");
 
             return @event.ToDTO();
         }

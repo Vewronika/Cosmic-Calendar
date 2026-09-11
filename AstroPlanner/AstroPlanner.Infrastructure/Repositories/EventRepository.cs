@@ -15,8 +15,8 @@ namespace AstroPlanner.Infrastructure.Repositories
             => await _context.Events.Where(e => e.StartTime >= DateTime.UtcNow).ToListAsync();
 
 
-        public async Task<Event?> GetEventsByIdAsync(ulong EventId)
-            => await _context.Events.Where(e => e.EventId == EventId).FirstOrDefaultAsync();
+        public async Task<Event?> GetEventByIdAsync(ulong eventId)
+            => await _context.Events.Where(e => e.EventId == eventId).FirstOrDefaultAsync();
 
 
 
