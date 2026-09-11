@@ -1,60 +1,29 @@
-import { useState, useEffect } from 'react';
-import './App.css'
-
-interface SpaceObjectDto {
-  spaceObjectId: number;
-  spaceObjectName: string;
-  objectType: number;
-  magnitude: number | null;
-  diameter: number | null;
-  mass: number | null;
-  rightAscension: number | null;
-  declination: number | null;
-}
-
-interface EventObjectDto {
-  eventObjectId: number;
-  eventId: number;
-  spaceObjectId: number | null;
-  spaceObjectName: string | null;
-  azimuthAtPeak: number | null;
-  altitudeAtPeak: number | null;
-  magnitudeAtPeak: number | null;
-}
-
-interface EventDto {
-  eventId: number;
-  name: string;
-  description: string | null;
-  eventType: number;
-  startTime: string;
-  endTime: string | null;
-  peakTime: string | null;
-  eventObjects: EventObjectDto[];
-}
-
-
-
+import { Routes, Route } from 'react-router-dom';
+import './App.css';
+import Navbar from './NavigationBar';
+import EventList from './EventList';
+import EventDetail from './EventDetail';
+import StarCatalog from './StarCatalog';
+import Profile from './Profile';
 
 function App() {
-  const [events, setEvents] = useState<EventDto[]>([]);
-
-  useEffect(() => {
-    fetch('http://localhost:5161/api/events')
-      .then(response => response.json())
-      .then(data => setEvents(data));
-  }, []);
-
   return (
     <div>
-      <h1>Upcoming Events</h1>
-      <ul>
-        {events.map((event, index) => (
-          <li key={index}>
-            {event.name} — {event.startTime}
-          </li>
-        ))}
-      </ul>
+      <header className="hero-header">
+        <div className="header-text">
+          <img src="/cat.avif" alt="logo" className="corner-image" />
+          <h1>Upcoming Events</h1>
+          <p>What's happening in the sky, near you</p>
+        </div>
+        <Navbar />
+      </header>
+
+      <Routes>
+        <Route path="/" element={<EventList />} />
+        <Route path="/events/:id" element={<EventDetail />} />
+        <Route path="/stars" element={<StarCatalog />} />
+        <Route path="/profile" element={<Profile />} />
+      </Routes>
     </div>
   );
 }
