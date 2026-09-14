@@ -1,6 +1,5 @@
 ﻿using AstroPlanner.Domain;
-using System;
-    using AstroPlanner.Application.DTOs;
+using AstroPlanner.Application.DTOs;
 using System.Collections.Generic;
 using System.Text;
 using AstroPlanner.Application.DTOs.Requests;

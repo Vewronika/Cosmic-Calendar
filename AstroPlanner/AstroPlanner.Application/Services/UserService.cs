@@ -24,7 +24,7 @@ namespace AstroPlanner.Application.Services
 
         public async Task<UserDTO> GetUserByIdAsync(ulong id)
         {
-            User user = await _userRepository.GetUserByIdAsync(id) 
+            User user = await _userRepository.GetUserByIdAsync(id)
                 ?? throw new KeyNotFoundException($"User with ID {id} was not found.");
 
             return user.ToDTO();
