@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Cryptography;
-
 
 namespace AstroPlanner.Api.Middleware.Exceptions
 {
