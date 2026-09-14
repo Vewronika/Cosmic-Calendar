@@ -14,6 +14,7 @@ namespace AstroPlanner.Application
             public IServiceCollection AddApplication()
             {
                 services.AddScoped<IEventService, EventService>();
+                services.AddScoped<IUserService, UserService>();
                 return services;
             }
         }

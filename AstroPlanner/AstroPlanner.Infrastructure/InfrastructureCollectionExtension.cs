@@ -1,7 +1,9 @@
 ﻿using AstroPlanner.Application.Interfaces.Repositories;
+using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Services;
 using AstroPlanner.Infrastructure.Repositories;
+using AstroPlanner.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,6 +24,8 @@ namespace AstroPlanner.Infrastructure
                 services.AddDbContext<AstroPlannerDbContext>(options =>
                     options.UseSqlServer(_configuration.GetConnectionString("AstroPlannerDb")));
                 services.AddScoped<IEventRepository, EventRepository>();
+                services.AddScoped<IPasswordHasher, PasswordHasher>();
+                services.AddScoped<IUserRepository, UserRepository>();
                 return services; 
             }
         }
