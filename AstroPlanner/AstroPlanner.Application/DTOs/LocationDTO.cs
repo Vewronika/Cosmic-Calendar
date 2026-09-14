@@ -9,8 +9,8 @@ namespace AstroPlanner.Application.DTOs
     {
         public required ulong LocationId { get; set; }
         public required ulong UserId { get; set; }
-        public decimal Latitude { get; set; }
-        public decimal Longitude { get; set; }
-        public required string TimeZoneName { get; set; }
+        public decimal? Latitude { get; set; }
+        public decimal? Longitude { get; set; }
+        public string TimeZoneName { get; set; } = string.Empty;
     }
 }

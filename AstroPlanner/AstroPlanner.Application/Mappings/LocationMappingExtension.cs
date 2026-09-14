@@ -19,5 +19,18 @@ namespace AstroPlanner.Application.Mappings
                 TimeZoneName = l.TimeZoneName,
             };
         }
+
+        public static Location ToEntity(this LocationDTO l)
+        {
+            return new Location
+            {
+                LocationId = l.LocationId,
+                UserId = l.UserId,
+                User = null,
+                Latitude = l.Latitude,
+                Longitude = l.Longitude,
+                TimeZoneName = l.TimeZoneName,
+            };
+        }
     }
 }

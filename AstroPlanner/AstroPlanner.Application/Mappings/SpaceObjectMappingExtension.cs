@@ -21,6 +21,21 @@ namespace AstroPlanner.Application.Mappings
                 RightAscension = s.RightAscension,
                 Declination = s.Declination
             };
-            }
+        }
+
+        public static SpaceObject ToEntity(this SpaceObjectDTO s)
+        {
+            return new SpaceObject
+            {
+                SpaceObjectId = s.SpaceObjectId,
+                SpaceObjectName = s.SpaceObjectName,
+                ObjectType = s.ObjectType,
+                Magnitude = s.Magnitude,
+                Diameter = s.Diameter,
+                Mass = s.Mass,
+                RightAscension= s.RightAscension,
+                Declination= s.Declination,
+            };
+        }
     }
 }

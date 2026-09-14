@@ -15,11 +15,26 @@ namespace AstroPlanner.Application.Mappings
             {
                 EventObjectId = e.EventObjectId,
                 EventId = e.EventId,
-                SpaceObjectId = e.SpaceObject?.SpaceObjectId,
+                SpaceObjectId = e.SpaceObjectId,
                 SpaceObjectName = e.SpaceObject?.SpaceObjectName,
                 AzimuthAtPeak = e.AzimuthAtPeak,
                 AltitudeAtPeak = e.AltitudeAtPeak,
                 MagnitudeAtPeak  = e.MagnitudeAtPeak,
+            };
+        }
+
+        public static EventObject ToEntity(this EventObjectDTO e)
+        {
+            return new EventObject
+            {
+                EventObjectId = e.EventObjectId,
+                EventId = e.EventId,
+                Event = null,
+                SpaceObjectId = e.SpaceObjectId,
+                SpaceObject = null,
+                AzimuthAtPeak = e.AzimuthAtPeak,
+                AltitudeAtPeak = e.AltitudeAtPeak,
+                MagnitudeAtPeak = e.MagnitudeAtPeak
             };
         }
     }
