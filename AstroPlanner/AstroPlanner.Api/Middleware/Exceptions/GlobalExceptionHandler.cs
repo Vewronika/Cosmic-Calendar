@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Cryptography;
 
 
 namespace AstroPlanner.Api.Middleware.Exceptions
@@ -24,7 +25,7 @@ namespace AstroPlanner.Api.Middleware.Exceptions
             {
                 KeyNotFoundException => (StatusCodes.Status404NotFound, "Resource Not Found"),
                 ArgumentException => (StatusCodes.Status400BadRequest, "Bad Request"),
-                _ => (StatusCodes.Status500InternalServerError, "Internal Server Error")
+               _ => (StatusCodes.Status500InternalServerError, "Internal Server Error")
             };
 
             var problemDetails = new ProblemDetails

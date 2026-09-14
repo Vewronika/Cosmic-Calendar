@@ -5,6 +5,7 @@ using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Mappings;
 using AstroPlanner.Domain;
+using System.Security.Cryptography;
 
 namespace AstroPlanner.Application.Services
 {
@@ -51,6 +52,20 @@ namespace AstroPlanner.Application.Services
 
             await _userRepository.AddUserAsync(newUser);
             await _userRepository.SaveChangesAsync();
+        }
+
+        public async Task<UserDTO> LoginUserAsync(LoginRequestDTO request)
+        {
+            var user = await _userRepository.GetUserByEmailAsync(request.Email);
+
+            if (user == null) 
+                throw new ArgumentException($"Invalid authentication credentials.");
+
+            if (!_passwordHasher.VerifyPassword(request.Password, user.PasswordHash)) 
+                throw new ArgumentException($"Invalid authentication credentials.");
+
+            return user.ToDTO();
+
         }
 
     }

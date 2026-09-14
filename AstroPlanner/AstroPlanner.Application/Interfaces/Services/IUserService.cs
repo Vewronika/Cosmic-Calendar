@@ -10,5 +10,6 @@ namespace AstroPlanner.Application.Interfaces.Services
     {
         Task<UserDTO> GetUserByIdAsync(ulong id);
         Task RegisterUserAsync(RegisterUserRequestDTO request);
+        Task<UserDTO> LoginUserAsync(LoginRequestDTO request);
     }
 }
