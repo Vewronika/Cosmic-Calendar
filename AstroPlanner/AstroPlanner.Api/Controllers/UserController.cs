@@ -22,5 +22,11 @@ namespace AstroPlanner.Api.Controllers
             await userService.RegisterUserAsync(request);
             return StatusCode(StatusCodes.Status201Created, new { Message = "User registered successfully." });
         }
+        [HttpPost("login")]
+        public async Task<IActionResult> LoginUser([FromBody] LoginRequestDTO request)
+        {
+            UserDTO loggedUser = await userService.LoginUserAsync(request);
+            return Ok(loggedUser);
+        }
     }
 }
