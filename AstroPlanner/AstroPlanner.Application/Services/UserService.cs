@@ -5,10 +5,6 @@ using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Mappings;
 using AstroPlanner.Domain;
-using GeoTimeZone;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AstroPlanner.Application.Services
 {
@@ -54,6 +50,7 @@ namespace AstroPlanner.Application.Services
             }
 
             await _userRepository.AddUserAsync(newUser);
+            await _userRepository.SaveChangesAsync();
         }
 
     }

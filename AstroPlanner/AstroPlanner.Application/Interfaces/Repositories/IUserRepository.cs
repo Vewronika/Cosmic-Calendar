@@ -1,7 +1,4 @@
 ﻿using AstroPlanner.Domain;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AstroPlanner.Application.Interfaces.Repositories
 {
@@ -10,5 +7,6 @@ namespace AstroPlanner.Application.Interfaces.Repositories
         Task<User?> GetUserByIdAsync(ulong id);
         Task<User?> GetUserByEmailAsync(string email);
         Task AddUserAsync(User user);
+        Task SaveChangesAsync();
     }
 }

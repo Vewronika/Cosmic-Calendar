@@ -15,7 +15,7 @@ namespace AstroPlanner.Infrastructure.Repositories
             _context = context;
         }
 
-        private async Task SaveChangesAsync()
+        public async Task SaveChangesAsync()
         {
             await _context.SaveChangesAsync();
         }
@@ -30,10 +30,10 @@ namespace AstroPlanner.Infrastructure.Repositories
         {
             return await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
         }
+
         public async Task AddUserAsync(User user)
         {
             await _context.Users.AddAsync(user);
-            await SaveChangesAsync();
         }
     }
 }

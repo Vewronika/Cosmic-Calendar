@@ -14,7 +14,7 @@ namespace AstroPlanner.Application.Mappings
             return new EventDTO
             {
                 EventId = e.EventId,
-                Name = e.Name,
+                Name = e.Name, 
                 Description = e.Description,
                 EventType = e.EventType,
                 StartTime = e.StartTime,
