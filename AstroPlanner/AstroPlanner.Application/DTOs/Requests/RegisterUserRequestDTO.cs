@@ -16,6 +16,8 @@ namespace AstroPlanner.Application.DTOs.Requests
         [Required, MinLength(8)]
         public required string Password { get; set; }
         public bool AutoLocation { get; set; } = true;
+        public decimal? Latitude { get; set; }
+        public decimal? Longitude { get; set; }
 
     }
 }

@@ -9,7 +9,8 @@ namespace AstroPlanner.Application.Mappings
 {
     public static class EventMappingExtension
     {
-        public static EventDTO ToDTO(this Event e){
+        public static EventDTO ToDTO(this Event e)
+        {
             return new EventDTO
             {
                 EventId = e.EventId,

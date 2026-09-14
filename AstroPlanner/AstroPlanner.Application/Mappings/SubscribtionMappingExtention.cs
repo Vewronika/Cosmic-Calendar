@@ -17,5 +17,19 @@ namespace AstroPlanner.Application.Mappings
                 EventType = s.EventType
             };
         }
+
+        public static Subscription ToEntity(this SubscriptionDTO s)
+        {
+            return new Subscription
+            {
+                SubscriptionId = s.SubscriptionId,
+                UserId = s.UserId,
+                User = null,
+                EventId = s.EventId == 0 ? null : s.EventId,
+                Event = null,
+                NotifyMinutesBefore = s.NotifyMinutesBefore,
+                EventType = s.EventType,
+            };
+        }
     }
 }

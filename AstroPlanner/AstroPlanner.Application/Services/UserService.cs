@@ -5,6 +5,7 @@ using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Mappings;
 using AstroPlanner.Domain;
+using GeoTimeZone;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -40,13 +41,17 @@ namespace AstroPlanner.Application.Services
 
             string passwordHash = _passwordHasher.HashPassword(request.Password);
 
-            var newUser = new User
+            var newUser = request.ToEntity(passwordHash);
+
+            var primaryLocation = newUser.Locations.FirstOrDefault();
+            if (primaryLocation != null && primaryLocation.Latitude.HasValue && primaryLocation.Longitude.HasValue)
             {
-                Name = request.Name,
-                Email = request.Email,
-                PasswordHash = passwordHash,
-                AutoLocation = request.AutoLocation
-            };
+                double lat = (double)primaryLocation.Latitude.Value;
+                double lon = (double)primaryLocation.Longitude.Value;
+
+                string calculatedTimeZone = GeoTimeZone.TimeZoneLookup.GetTimeZone(lat, lon).Result;
+                primaryLocation.TimeZoneName = calculatedTimeZone;
+            }
 
             await _userRepository.AddUserAsync(newUser);
         }

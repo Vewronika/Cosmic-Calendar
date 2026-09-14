@@ -9,7 +9,7 @@ namespace AstroPlanner.Domain
         public ulong UserId { get; set; }
         public required string Name { get; set; }
         public required string Email { get; set; }
-        public required string PasswordHash { get; set; }
+        public string PasswordHash { get; set; } = string.Empty;
         public bool AutoLocation { get; set; } = true;
         public ICollection<Location> Locations { get; set; } = new List<Location>();
         public ICollection<Subscription> Subscriptions { get; set; } = new List<Subscription>();

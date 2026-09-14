@@ -15,10 +15,15 @@ namespace AstroPlanner.Infrastructure.Repositories
             _context = context;
         }
 
+        private async Task SaveChangesAsync()
+        {
+            await _context.SaveChangesAsync();
+        }
+
 
         public async Task<User?> GetUserByIdAsync(ulong id)
         {
-            return await _context.Users.Where(u => u.UserId == id).FirstOrDefaultAsync();
+            return await _context.Users.FirstOrDefaultAsync(u => u.UserId == id);
         }
 
         public async Task<User?> GetUserByEmailAsync(string email)
@@ -28,7 +33,7 @@ namespace AstroPlanner.Infrastructure.Repositories
         public async Task AddUserAsync(User user)
         {
             await _context.Users.AddAsync(user);
-            await _context.SaveChangesAsync();
+            await SaveChangesAsync();
         }
     }
 }
