@@ -3,6 +3,7 @@ using AstroPlanner.Application.DTOs;
 using System.Collections.Generic;
 using System.Text;
 using AstroPlanner.Application.DTOs.Requests;
+using AstroPlanner.Application.DTOs.Responses;
 
 namespace AstroPlanner.Application.Interfaces.Services
 {
@@ -10,6 +11,6 @@ namespace AstroPlanner.Application.Interfaces.Services
     {
         Task<UserDTO> GetUserByIdAsync(ulong id);
         Task RegisterUserAsync(RegisterUserRequestDTO request);
-        Task<UserDTO> LoginUserAsync(LoginRequestDTO request);
+        Task<LoginResponseDTO> LoginUserAsync(LoginRequestDTO request);
     }
 }

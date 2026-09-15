@@ -20,6 +20,7 @@ namespace AstroPlanner.Infrastructure
         public DbSet<Location> Locations { get; set; }
         public DbSet<EventObject> EventObjects { get; set; }
         public DbSet<Event> Events { get; set; }
+        public DbSet<UserRefreshToken> UserRefreshTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

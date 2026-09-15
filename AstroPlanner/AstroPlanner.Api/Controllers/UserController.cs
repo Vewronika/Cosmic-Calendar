@@ -1,5 +1,6 @@
 ﻿using AstroPlanner.Application.DTOs;
 using AstroPlanner.Application.DTOs.Requests;
+using AstroPlanner.Application.DTOs.Responses;
 using AstroPlanner.Application.Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,7 +26,7 @@ namespace AstroPlanner.Api.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> LoginUser([FromBody] LoginRequestDTO request)
         {
-            UserDTO loggedUser = await userService.LoginUserAsync(request);
+            LoginResponseDTO loggedUser = await userService.LoginUserAsync(request);
             return Ok(loggedUser);
         }
     }
