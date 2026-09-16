@@ -1,5 +1,6 @@
 ﻿using AstroPlanner.Application.DTOs;
 using AstroPlanner.Application.DTOs.Requests;
+using AstroPlanner.Application.DTOs.Responses;
 using AstroPlanner.Application.Interfaces.Repositories;
 using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
@@ -13,11 +14,13 @@ namespace AstroPlanner.Application.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IPasswordHasher _passwordHasher;
+        private readonly ITokenService _tokenService;
 
-        public UserService(IUserRepository userRepository, IPasswordHasher passwordHasher)
+        public UserService(IUserRepository userRepository, IPasswordHasher passwordHasher, ITokenService tokenService)
         {
             _userRepository = userRepository;
             _passwordHasher = passwordHasher;
+            _tokenService = tokenService;
         }
 
         public async Task<UserDTO> GetUserByIdAsync(ulong id)
@@ -54,7 +57,7 @@ namespace AstroPlanner.Application.Services
             await _userRepository.SaveChangesAsync();
         }
 
-        public async Task<UserDTO> LoginUserAsync(LoginRequestDTO request)
+        public async Task<LoginResponseDTO> LoginUserAsync(LoginRequestDTO request)
         {
             var user = await _userRepository.GetUserByEmailAsync(request.Email);
 
@@ -64,7 +67,13 @@ namespace AstroPlanner.Application.Services
             if (!_passwordHasher.VerifyPassword(request.Password, user.PasswordHash)) 
                 throw new ArgumentException($"Invalid authentication credentials.");
 
-            return user.ToDTO();
+            string accessToken = _tokenService.GenerateAccessToken(user.UserId);
+
+            return new LoginResponseDTO
+            {
+                User = user.ToDTO(),
+                AccessToken = accessToken
+            };
 
         }
 
