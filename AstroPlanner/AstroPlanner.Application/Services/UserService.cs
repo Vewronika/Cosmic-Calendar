@@ -75,8 +75,7 @@ namespace AstroPlanner.Application.Services
             if (!_passwordHasher.VerifyPassword(request.Password, user.PasswordHash)) 
                 throw new ArgumentException($"Invalid authentication credentials.");
 
-            string accessToken = _tokenService.GenerateAccessToken(user);
-            DateTime expiresAt = DateTime.UtcNow.AddMinutes(15);
+            string accessToken = _tokenService.GenerateAccessToken(user.UserId);
 
             string refreshTokenString = _tokenService.GenerateRefreshToken();
 
