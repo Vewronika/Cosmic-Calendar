@@ -13,12 +13,12 @@ namespace AstroPlanner.Infrastructure.Repositories
             throw new NotImplementedException();
         }
 
-        public Task GetRefreshTokenByAcessTokenAsync(string token)
+        public Task GetRefreshTokenByAcessTokenAsync(string token, ulong userId)
         {
             throw new NotImplementedException();
         }
 
-        public Task UpdateRefreshTokenAsync(UserRefreshToken token)
+        public Task RotateRefreshTokenAsync(UserRefreshToken token)
         {
             throw new NotImplementedException();
         }

@@ -11,7 +11,7 @@ namespace AstroPlanner.Infrastructure.Configurations
     {
         public void Configure(EntityTypeBuilder<UserRefreshToken> builder)
         {
-            builder.HasKey(t => t.Id);
+            builder.HasKey(t => new {t.UserId, t.Token});
             builder.Property(t => t.Token).HasMaxLength(256);
             builder.HasIndex(t => t.Token).IsUnique();
             builder.HasOne<User>()           

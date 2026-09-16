@@ -7,8 +7,8 @@ namespace AstroPlanner.Application.Interfaces.Repositories
 {
     public interface ITokenRepository
     {
-        Task GetRefreshTokenByAcessTokenAsync(string token);
+        Task GetRefreshTokenByAcessTokenAsync(string token, ulong userId);
         Task AddRefreshTokenAsync(UserRefreshToken token);
-        Task UpdateRefreshTokenAsync(UserRefreshToken token);
+        Task RotateRefreshTokenAsync(UserRefreshToken token);
     }
 }

@@ -17,7 +17,7 @@ namespace AstroPlanner.Infrastructure.Security
         {
             _configuration = configuration;
         }
-        public string GenerateAccessToken(User user)
+        public string GenerateAccessToken(ulong userId)
         {
             string secretKey = _configuration["Jwt:SecretKey"]!;
             string issuer = _configuration["Jwt:Issuer"]!;
@@ -29,8 +29,7 @@ namespace AstroPlanner.Infrastructure.Security
 
             var claims = new[]
             {
-                new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
-                new Claim(ClaimTypes.Email, user.Email)
+                new Claim(ClaimTypes.NameIdentifier, userId.ToString())
             };
 
             var tokenDescriptor = new SecurityTokenDescriptor

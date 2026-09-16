@@ -8,6 +8,5 @@ namespace AstroPlanner.Application.DTOs.Responses
     {
         public required UserDTO User { get; set; }
         public required string AccessToken { get; set; }
-        public required DateTime AccessTokenExpiresAt { get; set; }
     }
 }
