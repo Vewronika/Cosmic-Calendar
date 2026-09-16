@@ -19,12 +19,12 @@ namespace AstroPlanner.Infrastructure.Repositories
             await _context.UserRefreshTokens.AddAsync(token);
         }
 
-        public async Task<UserRefreshToken?> GetRefreshTokenByTokenAsync(string token)
+        public async Task<UserRefreshToken?> GetRefreshTokenByTokenAsync(string token, ulong userId)
         {
-            return await _context.UserRefreshTokens.FirstOrDefaultAsync(r => r.Token == token);
+            return await _context.UserRefreshTokens.FirstOrDefaultAsync(r => (r.Token == token && r.UserId == userId));
         }
 
-        public Task UpdateRefreshTokenAsync(UserRefreshToken token)
+        public Task RotateRefreshTokenAsync(UserRefreshToken token)
         {
             throw new NotImplementedException();
         }

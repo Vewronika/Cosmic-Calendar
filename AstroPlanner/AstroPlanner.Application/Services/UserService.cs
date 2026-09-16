@@ -82,14 +82,10 @@ namespace AstroPlanner.Application.Services
 
             var newRefreshToken = new UserRefreshToken
             {
-                Id = Guid.CreateVersion7(),
                 UserId = user.UserId,
                 Token = refreshTokenString,
-                CreatedAt = DateTime.UtcNow,
                 ExpiresAt = DateTime.UtcNow.AddDays(1),
-                IsRevoked = false,
-                IsUsed = false,
-                CreatedByIp = "127.0.0.1" // TODO: make dynamic from controller
+                IsRevoked = false
             };
 
             await _tokenRepository.AddRefreshTokenAsync(newRefreshToken);
@@ -105,9 +101,17 @@ namespace AstroPlanner.Application.Services
 
         }
 
-        public async Task<(LoginResponseDTO responce, string refreshToken)> RefreshSessionAsync(string token)
+        public async Task<(LoginResponseDTO responce, string refreshToken)> RefreshSessionAsync(string token, ulong userId)
         {
+            UserRefreshToken? currentToken = await _tokenRepository.GetRefreshTokenByTokenAsync(token, userId);
 
+            if (currentToken == null) throw new ArgumentException("Invalid token");
+
+            if (currentToken.IsRevoked) { } //TODO
+
+            
+
+            throw new NotImplementedException();
         }
 
     }
