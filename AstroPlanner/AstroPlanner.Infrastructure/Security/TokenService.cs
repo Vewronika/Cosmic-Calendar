@@ -47,9 +47,9 @@ namespace AstroPlanner.Infrastructure.Security
             return tokenHandler.WriteToken(token);
         }
 
-        public Task GenerateRefreshToken()
+        public string GenerateRefreshToken()
         {
-            throw new NotImplementedException();
+            return Guid.CreateVersion7().ToString();
         }
     }
 }

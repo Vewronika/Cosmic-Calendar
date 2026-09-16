@@ -15,12 +15,19 @@ namespace AstroPlanner.Application.Services
         private readonly IUserRepository _userRepository;
         private readonly IPasswordHasher _passwordHasher;
         private readonly ITokenService _tokenService;
+        private readonly ITokenRepository _tokenRepository;
 
-        public UserService(IUserRepository userRepository, IPasswordHasher passwordHasher, ITokenService tokenService)
+        public UserService(
+            IUserRepository userRepository,
+            IPasswordHasher passwordHasher,
+            ITokenService tokenService,
+            ITokenRepository tokenRepository
+            )
         {
             _userRepository = userRepository;
             _passwordHasher = passwordHasher;
             _tokenService = tokenService;
+            _tokenRepository = tokenRepository;
         }
 
         public async Task<UserDTO> GetUserByIdAsync(ulong id)
@@ -52,12 +59,13 @@ namespace AstroPlanner.Application.Services
                 string calculatedTimeZone = GeoTimeZone.TimeZoneLookup.GetTimeZone(lat, lon).Result;
                 primaryLocation.TimeZoneName = calculatedTimeZone;
             }
+            /////////Send token
 
             await _userRepository.AddUserAsync(newUser);
             await _userRepository.SaveChangesAsync();
         }
 
-        public async Task<LoginResponseDTO> LoginUserAsync(LoginRequestDTO request)
+        public async Task<(LoginResponseDTO responce, string refreshToken)> LoginUserAsync(LoginRequestDTO request)
         {
             var user = await _userRepository.GetUserByEmailAsync(request.Email);
 
@@ -69,11 +77,35 @@ namespace AstroPlanner.Application.Services
 
             string accessToken = _tokenService.GenerateAccessToken(user.UserId);
 
-            return new LoginResponseDTO
+            string refreshTokenString = _tokenService.GenerateRefreshToken();
+
+            var newRefreshToken = new UserRefreshToken
+            {
+                Id = Guid.CreateVersion7(),
+                UserId = user.UserId,
+                Token = refreshTokenString,
+                CreatedAt = DateTime.UtcNow,
+                ExpiresAt = DateTime.UtcNow.AddDays(1),
+                IsRevoked = false,
+                IsUsed = false,
+                CreatedByIp = "127.0.0.1" // TODO: make dynamic from controller
+            };
+
+            await _tokenRepository.AddRefreshTokenAsync(newRefreshToken);
+            await _userRepository.SaveChangesAsync();
+
+            var responce = new LoginResponseDTO
             {
                 User = user.ToDTO(),
                 AccessToken = accessToken
             };
+
+            return (responce, refreshTokenString);
+
+        }
+
+        public async Task<(LoginResponseDTO responce, string refreshToken)> RefreshSessionAsync(string token)
+        {
 
         }
 
