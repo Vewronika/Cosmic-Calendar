@@ -8,6 +8,6 @@ namespace AstroPlanner.Application.Interfaces.Security
     public interface ITokenService
     {
         string GenerateAccessToken(User user);
-        Task GenerateRefreshToken();
+        string GenerateRefreshToken();
     }
 }

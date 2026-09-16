@@ -26,8 +26,19 @@ namespace AstroPlanner.Api.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> LoginUser([FromBody] LoginRequestDTO request)
         {
-            LoginResponseDTO loggedUser = await userService.LoginUserAsync(request);
-            return Ok(loggedUser);
+            var (response, refreshToken) = await userService.LoginUserAsync(request);
+
+            var cookieOptions = new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict,
+                Expires = DateTime.UtcNow.AddDays(1)
+            };
+
+            Response.Cookies.Append("refreshToken", refreshToken, cookieOptions);
+
+            return Ok(response);
         }
     }
 }

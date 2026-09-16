@@ -27,6 +27,7 @@ namespace AstroPlanner.Infrastructure
                 services.AddScoped<IPasswordHasher, PasswordHasher>();
                 services.AddScoped<IUserRepository, UserRepository>();
                 services.AddScoped<ITokenService, TokenService>();
+                services.AddScoped<ITokenRepository, TokenRepository>();
                 return services; 
             }
         }

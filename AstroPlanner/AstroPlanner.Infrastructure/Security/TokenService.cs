@@ -30,7 +30,7 @@ namespace AstroPlanner.Infrastructure.Security
             var claims = new[]
             {
                 new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
-                new Claim(ClaimTypes.Email, user.Email)
+                new Claim(ClaimTypes.Email, user.Email)/////////////
             };
 
             var tokenDescriptor = new SecurityTokenDescriptor
@@ -48,9 +48,9 @@ namespace AstroPlanner.Infrastructure.Security
             return tokenHandler.WriteToken(token);
         }
 
-        public Task GenerateRefreshToken()
+        public string GenerateRefreshToken()
         {
-            throw new NotImplementedException();
+            return Guid.CreateVersion7().ToString();
         }
     }
 }
