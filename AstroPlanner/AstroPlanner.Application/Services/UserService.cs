@@ -77,6 +77,7 @@ namespace AstroPlanner.Application.Services
 
             string accessToken = _tokenService.GenerateAccessToken(user.UserId);
 
+
             string refreshTokenString = _tokenService.GenerateRefreshToken();
 
             var newRefreshToken = new UserRefreshToken
@@ -108,10 +109,11 @@ namespace AstroPlanner.Application.Services
 
             if (currentToken.IsRevoked) { } //TODO
 
-            
+
 
             throw new NotImplementedException();
         }
+    }
 
     }
 }
