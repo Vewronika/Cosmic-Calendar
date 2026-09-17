@@ -99,10 +99,11 @@ namespace AstroPlanner.Api.Controllers
         {
             var tokenHandler = new JwtSecurityTokenHandler();
 
-            var validationParameters = new TokenValidationParameters
+            var validationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
             {
                 ValidateIssuerSigningKey = true,
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:Key"])),
+                IssuerSigningKey = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(
+                    System.Text.Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"] ?? throw new InvalidOperationException("JWT Key not configured."))),
                 ValidateIssuer = false,
                 ValidateAudience = false,
                 ValidateLifetime = false
@@ -112,9 +113,19 @@ namespace AstroPlanner.Api.Controllers
             {
                 var principal = tokenHandler.ValidateToken(accessToken, validationParameters, out _);
 
-                var userIdClaim = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                var userIdClaim = principal.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 
-                return userIdClaim != null ? ulong.Parse(userIdClaim) : null;
+                if (string.IsNullOrEmpty(userIdClaim))
+                {
+                    userIdClaim = principal.FindFirst("nameid")?.Value;
+                }
+
+                if (!string.IsNullOrEmpty(userIdClaim) && ulong.TryParse(userIdClaim, out ulong parsedId))
+                {
+                    return parsedId;
+                }
+
+                return null;
             }
             catch
             {
