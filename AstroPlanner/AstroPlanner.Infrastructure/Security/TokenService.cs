@@ -29,7 +29,7 @@ namespace AstroPlanner.Infrastructure.Security
 
             var claims = new[]
             {
-                new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString())
+                new Claim(ClaimTypes.NameIdentifier, userId.ToString())
             };
 
             var tokenDescriptor = new SecurityTokenDescriptor

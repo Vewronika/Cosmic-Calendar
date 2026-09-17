@@ -38,7 +38,7 @@ namespace AstroPlanner.Application.Services
             return user.ToDTO();
         }
 
-        public async Task RegisterUserAsync(RegisterUserRequestDTO request)
+        public async Task<(LoginResponseDTO Response, string RefreshToken)> RegisterUserAsync(RegisterUserRequestDTO request)
         {
             var existingUser = await _userRepository.GetUserByEmailAsync(request.Email);
             if (existingUser != null)
@@ -59,10 +59,32 @@ namespace AstroPlanner.Application.Services
                 string calculatedTimeZone = GeoTimeZone.TimeZoneLookup.GetTimeZone(lat, lon).Result;
                 primaryLocation.TimeZoneName = calculatedTimeZone;
             }
-            /////////Send token
 
             await _userRepository.AddUserAsync(newUser);
             await _userRepository.SaveChangesAsync();
+
+
+            string accessToken = _tokenService.GenerateAccessToken(newUser.UserId);
+            string refreshTokenString = _tokenService.GenerateRefreshToken();
+
+            var newRefreshToken = new UserRefreshToken
+            {
+                UserId = newUser.UserId,
+                Token = refreshTokenString,
+                ExpiresAt = DateTime.UtcNow.AddDays(1),
+                IsRevoked = false
+            };
+
+            await _tokenRepository.AddRefreshTokenAsync(newRefreshToken);
+            await _userRepository.SaveChangesAsync();
+
+            var responce = new LoginResponseDTO
+            {
+                User = newUser.ToDTO(),
+                AccessToken = accessToken
+            };
+
+            return (responce, refreshTokenString);
         }
 
         public async Task<(LoginResponseDTO responce, string refreshToken)> LoginUserAsync(LoginRequestDTO request)
@@ -107,13 +129,48 @@ namespace AstroPlanner.Application.Services
 
             if (currentToken == null) throw new ArgumentException("Invalid token");
 
-            if (currentToken.IsRevoked) { } //TODO
+            if (currentToken.IsRevoked || currentToken.ReplacedByToken != null)
+            {
+                await _tokenRepository.RevokeAllTokensForUserAsync(userId);
+                await _userRepository.SaveChangesAsync();
+
+                throw new ArgumentException("Security breach detected. Please log in again.");
+            }
+
+            if (!currentToken.IsActive) throw new ArgumentException("Session has been expired");
+
+            var user = await _userRepository.GetUserByIdAsync(userId);
+            if (user == null)
+                throw new ArgumentException("User not found.");
 
 
+            string newAcessToken = _tokenService.GenerateAccessToken(user.UserId);
+            DateTime expiresAt = DateTime.UtcNow.AddMinutes(15);
 
-            throw new NotImplementedException();
+
+            string newRfreshTokenString = _tokenService.GenerateRefreshToken();
+
+            var newRefreshToken = new UserRefreshToken
+            {
+                UserId = userId,
+                Token = newRfreshTokenString,
+                ExpiresAt = DateTime.UtcNow.AddDays(1),
+                IsRevoked = false,
+                ReplacedByToken = null
+            };
+
+            await _tokenRepository.RotateRefreshTokenAsync(currentToken, newRefreshToken);
+
+            await _userRepository.SaveChangesAsync();
+
+            var loginResponse = new LoginResponseDTO
+            {
+                User = user.ToDTO(),
+                AccessToken = newAcessToken
+            };
+
+            return (loginResponse, newRfreshTokenString);
         }
-    }
 
     }
 }
