@@ -44,7 +44,7 @@ namespace AstroPlanner.Api.Controllers
             return Ok(response);
         }
 
-        [AllowAnonymous]
+
         [HttpPost("refresh")]
         public async Task<IActionResult> RefreshToken()
         {
