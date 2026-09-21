@@ -23,7 +23,7 @@ namespace AstroPlanner.Infrastructure.Repositories
 
         public async Task<UserRefreshToken?> GetRefreshTokenAsync(string token, ulong userId)
         {
-            return await _context.UserRefreshTokens.FirstOrDefaultAsync(r => (r.Token == token && r.UserId == userId));
+            return await _context.UserRefreshTokens.FirstOrDefaultAsync(r => r.Token == token && r.UserId == userId);
         }
 
         public async Task RotateRefreshTokenAsync(UserRefreshToken oldToken, UserRefreshToken newToken)
