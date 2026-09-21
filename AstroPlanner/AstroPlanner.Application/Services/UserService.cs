@@ -108,7 +108,8 @@ namespace AstroPlanner.Application.Services
 
             if (currentRefreshToken.IsRevoked || currentRefreshToken.ReplacedByToken != null)
             {
-                await _tokenRepository.RevokeAllTokensForUserAsync(userId);
+                List<UserRefreshToken> tokens = await _tokenRepository.GetTokensByUserIdAsync(userId);
+                await _tokenRepository.RemoveAllTokensForUserAsync(tokens);
                 await _userRepository.SaveChangesAsync();
 
                 throw new ArgumentException("Security breach detected. Please log in again.");

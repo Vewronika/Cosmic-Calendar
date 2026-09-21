@@ -26,11 +26,14 @@ namespace AstroPlanner.Infrastructure.Repositories
             return await _context.UserRefreshTokens.FirstOrDefaultAsync(r => r.Token == token && r.UserId == userId);
         }
 
-        public async Task RevokeAllTokensForUserAsync(ulong userId)
+        public async Task<List<UserRefreshToken>> GetTokensByUserIdAsync(ulong userId)
         {
-            var activeTokens = await _context.UserRefreshTokens.Where(u =>  (u.UserId == userId && u.IsRevoked == false)).ToListAsync();
+            return await _context.UserRefreshTokens.Where(u => u.UserId == userId).ToListAsync();
+        }
 
-            _context.UserRefreshTokens.RemoveRange(activeTokens);
+        public async Task RemoveAllTokensForUserAsync(List<UserRefreshToken> tokens)
+        {
+            _context.UserRefreshTokens.RemoveRange(tokens);
         }
     }
 }
