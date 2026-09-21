@@ -32,10 +32,16 @@ namespace AstroPlanner.Infrastructure.Security
                 new Claim(ClaimTypes.NameIdentifier, userId.ToString())
             };
 
+            var acessExpirationMinutes = _configuration["Jwt:AccessTokenExpirationMinutes"];
+            if (!double.TryParse(acessExpirationMinutes, out double expiration))
+            {
+                expiration = 15;
+            }
+
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
-                Expires = DateTime.UtcNow.AddMinutes(15),
+                Expires = DateTime.UtcNow.AddMinutes(expiration),
                 Issuer = issuer,
                 Audience = audience,
                 SigningCredentials = credentials
@@ -47,9 +53,9 @@ namespace AstroPlanner.Infrastructure.Security
             return tokenHandler.WriteToken(token);
         }
 
-        public Task GenerateRefreshToken()
+        public string GenerateRefreshToken()
         {
-            throw new NotImplementedException();
+            return Guid.CreateVersion7().ToString();
         }
     }
 }

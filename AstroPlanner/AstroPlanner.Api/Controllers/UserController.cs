@@ -1,14 +1,22 @@
-﻿using AstroPlanner.Application.DTOs;
+﻿using AstroPlanner.Api.Extensions;
+using AstroPlanner.Application.DTOs;
 using AstroPlanner.Application.DTOs.Requests;
 using AstroPlanner.Application.DTOs.Responses;
 using AstroPlanner.Application.Interfaces.Services;
+using AstroPlanner.Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
 namespace AstroPlanner.Api.Controllers
 {
     [ApiController]
     [Route("api/users")]
-    public class UserController(IUserService userService) : ControllerBase
+    [Authorize]
+    public class UserController(IUserService userService, IConfiguration configuration) : ControllerBase
     {
         [HttpGet("{id}")]
         public async Task<IActionResult> GetUserById(ulong id)
@@ -17,17 +25,6 @@ namespace AstroPlanner.Api.Controllers
 
             return Ok(userById);
         }
-        [HttpPost("register")]
-        public async Task<IActionResult> RegisterUser([FromBody] RegisterUserRequestDTO request)
-        {
-            await userService.RegisterUserAsync(request);
-            return StatusCode(StatusCodes.Status201Created, new { Message = "User registered successfully." });
-        }
-        [HttpPost("login")]
-        public async Task<IActionResult> LoginUser([FromBody] LoginRequestDTO request)
-        {
-            LoginResponseDTO loggedUser = await userService.LoginUserAsync(request);
-            return Ok(loggedUser);
-        }
+
     }
 }

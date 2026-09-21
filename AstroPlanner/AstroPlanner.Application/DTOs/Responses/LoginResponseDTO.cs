@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace AstroPlanner.Application.DTOs.Responses
+﻿namespace AstroPlanner.Application.DTOs.Responses
 {
     public class LoginResponseDTO
     {
