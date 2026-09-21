@@ -1,11 +1,6 @@
 ﻿using AstroPlanner.Api;
-using AstroPlanner.Api.Middleware;
-using AstroPlanner.Api.Middleware.Exceptions;
 using AstroPlanner.Application;
-using AstroPlanner.Application.Interfaces.Repositories;
 using AstroPlanner.Infrastructure;
-using AstroPlanner.Infrastructure.Repositories;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 

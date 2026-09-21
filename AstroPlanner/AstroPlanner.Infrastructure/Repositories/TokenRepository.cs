@@ -26,15 +26,6 @@ namespace AstroPlanner.Infrastructure.Repositories
             return await _context.UserRefreshTokens.FirstOrDefaultAsync(r => r.Token == token && r.UserId == userId);
         }
 
-        public async Task RotateRefreshTokenAsync(UserRefreshToken oldToken, UserRefreshToken newToken)
-        {
-            oldToken.IsRevoked = true;
-            oldToken.ReplacedByToken = newToken.Token;
-
-            _context.UserRefreshTokens.Update(oldToken);
-            await _context.UserRefreshTokens.AddAsync(newToken);
-        }
-
         public async Task RevokeAllTokensForUserAsync(ulong userId)
         {
             var activeTokens = await _context.UserRefreshTokens.Where(u =>  (u.UserId == userId && u.IsRevoked == false)).ToListAsync();

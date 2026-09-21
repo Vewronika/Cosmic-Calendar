@@ -134,8 +134,10 @@ namespace AstroPlanner.Application.Services
                 ReplacedByToken = null
             };
 
-            await _tokenRepository.RotateRefreshTokenAsync(currentRefreshToken, newRefreshToken);
+            currentRefreshToken.IsRevoked = true;
+            currentRefreshToken.ReplacedByToken = newRefreshToken.Token;
 
+            await _tokenRepository.AddRefreshTokenAsync(newRefreshToken);
             await _userRepository.SaveChangesAsync();
 
             var loginResponse = new LoginResponseDTO

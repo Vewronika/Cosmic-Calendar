@@ -1,7 +1,4 @@
 ﻿using AstroPlanner.Domain;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AstroPlanner.Application.Interfaces.Repositories
 {
@@ -9,7 +6,6 @@ namespace AstroPlanner.Application.Interfaces.Repositories
     {
         Task<UserRefreshToken?> GetRefreshTokenAsync(string token, ulong userId);
         Task AddRefreshTokenAsync(UserRefreshToken token);
-        Task RotateRefreshTokenAsync(UserRefreshToken oldToken, UserRefreshToken newToken);
         Task RevokeAllTokensForUserAsync(ulong userId);
     }
 }
