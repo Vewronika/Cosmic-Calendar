@@ -1,5 +1,4 @@
-﻿
-namespace AstroPlanner.Application.DTOs.Responses
+﻿namespace AstroPlanner.Application.DTOs.Responses
 {
     public class LoginResponseDTO
     {

@@ -6,7 +6,7 @@ namespace AstroPlanner.Application.Interfaces.Repositories
     {
         Task<UserRefreshToken?> GetRefreshTokenAsync(string token, ulong userId);
         Task AddRefreshTokenAsync(UserRefreshToken token);
-        Task RemoveAllTokensForUserAsync(List<UserRefreshToken> tokens);
+        Task RemoveAllTokensForUserAsync(IList<UserRefreshToken> tokens);
         Task<List<UserRefreshToken>> GetTokensByUserIdAsync(ulong userId);
     }
 }

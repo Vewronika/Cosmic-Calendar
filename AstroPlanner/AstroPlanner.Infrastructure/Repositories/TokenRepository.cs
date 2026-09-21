@@ -31,7 +31,7 @@ namespace AstroPlanner.Infrastructure.Repositories
             return await _context.UserRefreshTokens.Where(u => u.UserId == userId).ToListAsync();
         }
 
-        public async Task RemoveAllTokensForUserAsync(List<UserRefreshToken> tokens)
+        public async Task RemoveAllTokensForUserAsync(IList<UserRefreshToken> tokens)
         {
             _context.UserRefreshTokens.RemoveRange(tokens);
         }
