@@ -32,7 +32,7 @@ namespace AstroPlanner.Infrastructure.Security
                 new Claim(ClaimTypes.NameIdentifier, userId.ToString())
             };
 
-            var acessExpirationMinutes = _configuration["Jwt:RefreshTokenExpirationDays"];
+            var acessExpirationMinutes = _configuration["Jwt:AccessTokenExpirationMinutes"];
             if (!double.TryParse(acessExpirationMinutes, out double expiration))
             {
                 expiration = 15;

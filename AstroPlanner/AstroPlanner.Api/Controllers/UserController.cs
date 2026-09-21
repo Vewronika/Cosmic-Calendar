@@ -15,6 +15,7 @@ namespace AstroPlanner.Api.Controllers
 {
     [ApiController]
     [Route("api/users")]
+    [Authorize]
     public class UserController(IUserService userService, IConfiguration configuration) : ControllerBase
     {
         [HttpGet("{id}")]
