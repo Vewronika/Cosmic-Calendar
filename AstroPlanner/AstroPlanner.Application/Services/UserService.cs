@@ -125,11 +125,11 @@ namespace AstroPlanner.Application.Services
 
         public async Task<(LoginResponseDTO responce, string refreshToken)> RefreshSessionAsync(string token, ulong userId)
         {
-            UserRefreshToken? currentToken = await _tokenRepository.GetRefreshTokenByTokenAsync(token, userId);
+            UserRefreshToken? currentRefreshToken = await _tokenRepository.GetRefreshTokenAsync(token, userId);
 
-            if (currentToken == null) throw new ArgumentException("Invalid token");
+            if (currentRefreshToken == null) throw new ArgumentException("Invalid token");
 
-            if (currentToken.IsRevoked || currentToken.ReplacedByToken != null)
+            if (currentRefreshToken.IsRevoked || currentRefreshToken.ReplacedByToken != null)
             {
                 await _tokenRepository.RevokeAllTokensForUserAsync(userId);
                 await _userRepository.SaveChangesAsync();
@@ -137,16 +137,14 @@ namespace AstroPlanner.Application.Services
                 throw new ArgumentException("Security breach detected. Please log in again.");
             }
 
-            if (!currentToken.IsActive) throw new ArgumentException("Session has been expired");
+            if (!currentRefreshToken.IsActive) throw new ArgumentException("Session has been expired");
 
             var user = await _userRepository.GetUserByIdAsync(userId);
             if (user == null)
-                throw new ArgumentException("User not found.");
+                throw new ArgumentException("User not found.");//NotFoundException
 
 
             string newAcessToken = _tokenService.GenerateAccessToken(user.UserId);
-            DateTime expiresAt = DateTime.UtcNow.AddMinutes(15);
-
 
             string newRfreshTokenString = _tokenService.GenerateRefreshToken();
 
@@ -159,7 +157,7 @@ namespace AstroPlanner.Application.Services
                 ReplacedByToken = null
             };
 
-            await _tokenRepository.RotateRefreshTokenAsync(currentToken, newRefreshToken);
+            await _tokenRepository.RotateRefreshTokenAsync(currentRefreshToken, newRefreshToken);
 
             await _userRepository.SaveChangesAsync();
 

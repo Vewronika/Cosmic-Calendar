@@ -22,7 +22,7 @@ namespace AstroPlanner.Api.Middleware.Exceptions
             var (statusCode, title) = exception switch
             {
                 KeyNotFoundException => (StatusCodes.Status404NotFound, "Resource Not Found"),
-                ArgumentException => (StatusCodes.Status401Unauthorized, "Bad Request"),
+                ArgumentException => (StatusCodes.Status401Unauthorized, "Unauthorized"),
                _ => (StatusCodes.Status500InternalServerError, "Internal Server Error")
             };
 

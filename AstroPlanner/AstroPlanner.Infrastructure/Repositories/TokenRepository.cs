@@ -12,7 +12,6 @@ namespace AstroPlanner.Infrastructure.Repositories
     public class TokenRepository : ITokenRepository
     {
         private readonly AstroPlannerDbContext _context;
-        private readonly ITokenService _tokenService;
         public TokenRepository(AstroPlannerDbContext context)
         {
             _context = context;
@@ -22,7 +21,7 @@ namespace AstroPlanner.Infrastructure.Repositories
             await _context.UserRefreshTokens.AddAsync(token);
         }
 
-        public async Task<UserRefreshToken?> GetRefreshTokenByTokenAsync(string token, ulong userId)
+        public async Task<UserRefreshToken?> GetRefreshTokenAsync(string token, ulong userId)
         {
             return await _context.UserRefreshTokens.FirstOrDefaultAsync(r => (r.Token == token && r.UserId == userId));
         }
@@ -40,12 +39,7 @@ namespace AstroPlanner.Infrastructure.Repositories
         {
             var activeTokens = await _context.UserRefreshTokens.Where(u =>  (u.UserId == userId && u.IsRevoked == false)).ToListAsync();
 
-            foreach(var token in activeTokens)
-            {
-                token.IsRevoked = true;
-            }
-
-            _context.UserRefreshTokens.UpdateRange(activeTokens);
+            _context.UserRefreshTokens.RemoveRange(activeTokens);
         }
     }
 }
