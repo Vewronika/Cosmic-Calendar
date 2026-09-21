@@ -38,7 +38,7 @@ namespace AstroPlanner.Application.Services
             return user.ToDTO();
         }
 
-        public async Task<(LoginResponseDTO Response, string RefreshToken)> RegisterUserAsync(RegisterUserRequestDTO request)
+        public async Task RegisterUserAsync(RegisterUserRequestDTO request)
         {
             var existingUser = await _userRepository.GetUserByEmailAsync(request.Email);
             if (existingUser != null)
@@ -62,29 +62,6 @@ namespace AstroPlanner.Application.Services
 
             await _userRepository.AddUserAsync(newUser);
             await _userRepository.SaveChangesAsync();
-
-
-            string accessToken = _tokenService.GenerateAccessToken(newUser.UserId);
-            string refreshTokenString = _tokenService.GenerateRefreshToken();
-
-            var newRefreshToken = new UserRefreshToken
-            {
-                UserId = newUser.UserId,
-                Token = refreshTokenString,
-                ExpiresAt = DateTime.UtcNow.AddDays(1),
-                IsRevoked = false
-            };
-
-            await _tokenRepository.AddRefreshTokenAsync(newRefreshToken);
-            await _userRepository.SaveChangesAsync();
-
-            var responce = new LoginResponseDTO
-            {
-                User = newUser.ToDTO(),
-                AccessToken = accessToken
-            };
-
-            return (responce, refreshTokenString);
         }
 
         public async Task<(LoginResponseDTO responce, string refreshToken)> LoginUserAsync(LoginRequestDTO request)

@@ -24,50 +24,6 @@ namespace AstroPlanner.Api.Controllers
 
             return Ok(userById);
         }
-        [HttpPost("register")]
-        public async Task<IActionResult> RegisterUser([FromBody] RegisterUserRequestDTO request)
-        {
-            var (response, refreshToken) = await userService.RegisterUserAsync(request);
-
-            Response.Cookies.AppendRefreshTokenCookie(refreshToken, configuration);
-
-            return Ok(response);
-        }
-
-        [HttpPost("login")]
-        public async Task<IActionResult> LoginUser([FromBody] LoginRequestDTO request)
-        {
-            var (response, refreshToken) = await userService.LoginUserAsync(request);
-
-            Response.Cookies.AppendRefreshTokenCookie(refreshToken, configuration);
-
-            return Ok(response);
-        }
-
-
-        [HttpPost("refresh")]
-        public async Task<IActionResult> RefreshToken()
-        {
-            string authHeader = Request.Headers["Authorization"].ToString();
-            if (string.IsNullOrEmpty(authHeader) || !authHeader.StartsWith("Bearer "))
-                return Unauthorized("Missing access token.");
-
-            string expiredAccessToken = authHeader.Substring("Bearer ".Length).Trim();
-
-            if (!Request.Cookies.TryGetValue("refreshToken", out var oldRefreshToken))
-                return Unauthorized("Missing refresh token cookie.");
-
-            var userId = this.GetUserIdFromExpiredToken(expiredAccessToken, configuration);
-            if (userId == null)
-                return Unauthorized("Invalid session payload.");
-
-            var (response, newRefreshToken) = await userService.RefreshSessionAsync(oldRefreshToken, userId.Value);
-
-            Response.Cookies.AppendRefreshTokenCookie(newRefreshToken, configuration);
-
-            return Ok(response);
-
-        }
 
     }
 }
