@@ -7,8 +7,8 @@
 
 body {
   font-family: 'Arial', sans-serif;
-  background-color :#a2e5ff;
-  color: #590362;
+  background-color :#35065e;
+  color: #e5a3ed;
   line-height: 1.5;
 }
 
@@ -20,7 +20,7 @@ header.hero-header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #a2e5ff;
+  background-color: #35065e;
   text-align: center;
   padding: 2rem;
 }

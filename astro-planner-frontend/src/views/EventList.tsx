@@ -1,15 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
-interface EventDto {
-  eventId: number;
-  name: string;
-  description: string | null;
-  startTime: string;
-}
+import type { Event } from '../types/events';
 
 function EventList() {
-  const [events, setEvents] = useState<EventDto[]>([]);
+  const [events, setEvents] = useState<Event[]>([]);
 
   useEffect(() => {
     fetch('http://localhost:5161/api/events')
