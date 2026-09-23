@@ -1,4 +1,4 @@
-export interface LocationDto {
+export interface Location {
   locationId: number;
   userId: number;
   latitude: number | null;
@@ -6,7 +6,7 @@ export interface LocationDto {
   timeZoneName: string;
 }
 
-export interface SubscriptionDto {
+export interface Subscription {
   subscriptionId: number;
   userId: number;
   eventId: number;
@@ -14,11 +14,11 @@ export interface SubscriptionDto {
   eventType: string | null;
 }
 
-export interface UserDto {
+export interface User {
   userId: number;
   name: string;
   email: string;
   autoLocation: boolean;
-  locations: LocationDto[];
-  subscriptions: SubscriptionDto[];
+  locations: Location[];
+  subscriptions: Subscription[];
 }

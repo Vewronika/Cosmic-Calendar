@@ -1,11 +1,11 @@
-import type { UserDto } from './user';
+import type { User } from './user';
 
-export interface LoginRequestDto {
+export interface LoginRequest {
   email: string;
   password: string;
 }
 
-export interface RegisterUserRequestDto {
+export interface RegisterUserRequest {
   name: string;
   email: string;
   password: string;
@@ -14,7 +14,7 @@ export interface RegisterUserRequestDto {
   longitude: number | null;
 }
 
-export interface LoginResponseDto {
-  user: UserDto;
+export interface LoginResponse {
+  user: User;
   accessToken: string;
 }

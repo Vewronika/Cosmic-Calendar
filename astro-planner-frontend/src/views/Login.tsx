@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import type { LoginRequestDto, LoginResponseDto } from '../types/auth';
+import type { LoginRequest, LoginResponse } from '../types/auth';
 
 
 function Login() {
@@ -16,7 +16,7 @@ function Login() {
     e.preventDefault();
     setError(null);
 
-    const loginData: LoginRequestDto = { email, password };
+    const loginData: LoginRequest = { email, password };
 
     try {
       const response = await fetch('http://localhost:5161/api/auth/login', {
@@ -30,7 +30,7 @@ function Login() {
         throw new Error(errorData?.detail || 'Invalid email or password');
       }
 
-      const data: LoginResponseDto = await response.json();
+      const data: LoginResponse = await response.json();
       
       login(data.user, data.accessToken);
       

@@ -1,4 +1,4 @@
-export interface SpaceObjectDto {
+export interface SpaceObject {
   spaceObjectId: number;
   spaceObjectName: string;
   objectType: string;
@@ -9,7 +9,7 @@ export interface SpaceObjectDto {
   declination: number | null;
 }
 
-export interface EventObjectDto {
+export interface EventObject {
   eventObjectId: number;
   eventId: number;
   spaceObjectId: number;
@@ -19,7 +19,7 @@ export interface EventObjectDto {
   magnitudeAtPeak: number | null;
 }
 
-export interface EventDto {
+export interface Event {
   eventId: number;
   name: string;
   description: string | null;
@@ -27,5 +27,5 @@ export interface EventDto {
   startTime: string;
   endTime: string | null;
   peakTime: string | null;
-  eventObjects: EventObjectDto[];
+  eventObjects: EventObject[];
 }
