@@ -26,7 +26,7 @@ function EventDetail() {
 
   return (
     <div className="event-detail">
-      <Link to="/">← Back to events</Link>
+      <Link to="/">Back to events</Link>
       <h1>{event.name}</h1>
       <p>Type: {event.eventType}</p>
       <p>Start: {event.startTime}</p>

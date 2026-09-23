@@ -1,22 +1,5 @@
-import { createContext, useContext, useState } from 'react';
-
-export interface LocationDto {
-  // We can leave this empty or add properties later
-}
-
-export interface SubscriptionDto {
-  // Placeholder for later
-}
-
-export interface UserDto {
-  userId: number;
-  name: string;
-  email: string;
-  autoLocation: boolean;
-  locations: LocationDto[];
-  subscriptions: SubscriptionDto[];
-}
-
+import { createContext, useContext, useState, useEffect } from 'react';
+import type { UserDto } from '../types/user';
 
 interface AuthContextType {
   user: UserDto | null;
@@ -25,24 +8,45 @@ interface AuthContextType {
   logout: () => void;
 }
 
-
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const [user, setUser] = useState<UserDto | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true); 
+
+  useEffect(() => {
+    const savedToken = localStorage.getItem('token');
+    const savedUser = localStorage.getItem('user');
+
+    if (savedToken && savedUser) {
+      setToken(savedToken);
+      setUser(JSON.parse(savedUser));
+    }
+    setLoading(false);
+  }, []);
+
 
   const login = (userData: UserDto, accessToken: string) => {
     setUser(userData);
     setToken(accessToken);
-    // (Optional: We will later save the token to localStorage so the user stays logged in if they refresh)
+    
+    localStorage.setItem('token', accessToken);
+    localStorage.setItem('user', JSON.stringify(userData)); 
   };
 
   const logout = () => {
     setUser(null);
     setToken(null);
+
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
   };
+
+  if (loading) {
+    return <p>Loading application...</p>; 
+  }
 
   return (
     <AuthContext.Provider value={{ user, token, login, logout }}>
@@ -50,7 +54,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     </AuthContext.Provider>
   );
 }
-
 
 export function useAuth() {
   const context = useContext(AuthContext);

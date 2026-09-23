@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://localhost:5161/api/auth/refresh
+description: ""
+url: http://localhost:5161/api/auth/refresh
+method: POST
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0nt5}}"
+order: 3337223127648122

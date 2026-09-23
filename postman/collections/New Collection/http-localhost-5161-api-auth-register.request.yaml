@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://localhost:5161/api/auth/register
+description: ""
+url: http://localhost:5161/api/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Alwxxxx\",\r
+
+    \  \"email\": \"cosmic1.explorer@example.com\",\r
+
+    \  \"password\": \"SecurePassword1234!\",\r
+
+    \  \"autoLocation\": true\r
+
+    }"
+order: 1513982558181571

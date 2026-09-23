@@ -1,10 +1,13 @@
 import { Routes, Route } from 'react-router-dom';
 import './App.css';
-import Navbar from './NavigationBar';
-import EventList from './EventList';
-import EventDetail from './EventDetail';
-import StarCatalog from './StarCatalog';
-import Profile from './Profile';
+import Navbar from './components/NavigationBar';
+import EventList from './views/EventList';
+import EventDetail from './views/EventDetail';
+import StarCatalog from './views/StarCatalog';
+import Profile from './views/Profile';
+import Login from './views/Login';
+import ProtectedRoute from './components/ProtectedRoute';
+
 
 function App() {
   return (
@@ -22,7 +25,15 @@ function App() {
         <Route path="/" element={<EventList />} />
         <Route path="/events/:id" element={<EventDetail />} />
         <Route path="/stars" element={<StarCatalog />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route 
+          path="/profile" 
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          } 
+        />      
+        <Route path="/login" element={<Login />} />
       </Routes>
     </div>
   );

@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:5161/api/auth/login
+description: ""
+url: http://localhost:5161/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"cosmic.explorer@example.com\",\r
+
+    \  \"password\": \"SecurePassword123!\"\r
+
+    }"
+order: 1790030827072
