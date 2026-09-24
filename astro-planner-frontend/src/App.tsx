@@ -1,12 +1,13 @@
 import { Routes, Route } from 'react-router-dom';
 import './App.css';
 import Navbar from './components/NavigationBar';
-import EventList from './views/EventList';
-import EventDetail from './views/EventDetail';
-import StarCatalog from './views/StarCatalog';
-import Profile from './views/Profile';
-import Login from './views/Login';
+import EventList from './features/events/views/EventList';
+import EventDetail from './features/events/views/EventDetail';
+import StarCatalog from './features/events/views/StarCatalog';
+import Profile from './features/user-profile/views/Profile';
+import Login from './features/authentication/views/Login';
 import ProtectedRoute from './components/ProtectedRoute';
+import Register from './features/authentication/views/Register';
 
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
           } 
         />      
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
     </div>
   );

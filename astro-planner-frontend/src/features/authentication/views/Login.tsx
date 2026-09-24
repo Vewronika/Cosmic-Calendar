@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import type { LoginRequest, LoginResponse } from '../types/auth';
+import type { LoginRequest, LoginResponse } from '../../../types/auth';
+import { Link } from 'react-router-dom';
 
 
 function Login() {
@@ -69,6 +70,9 @@ function Login() {
 
         <button type="submit">Log In</button>
       </form>
+      <p style={{ marginTop: '1rem', textAlign: 'center' }}>
+        Don't have an account? <Link to="/register" style={{ color: '#e5a3ed' }}>Sign up here</Link>
+      </p>
     </div>
   );
 }

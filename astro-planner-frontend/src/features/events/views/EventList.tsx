@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import type { Event } from '../types/events';
+import type { Event } from '../../../types/events';
 
 function EventList() {
   const [events, setEvents] = useState<Event[]>([]);
