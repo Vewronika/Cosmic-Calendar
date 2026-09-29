@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
+import { APP_CONFIG } from '@/services/config';
+import styles from './Auth.module.css';
+import { authService } from '../services/authService';
 
 function Register() {
       const navigate = useNavigate();
@@ -12,6 +14,7 @@ function Register() {
 
       const handleSubmit = async (e: React.SyntheticEvent) => {
         e.preventDefault();
+        setError(null);
 
         console.log("Submitting registration for:", {name, email, password});
 
@@ -25,18 +28,9 @@ function Register() {
             longitude: null
             };
 
-            const response = await fetch('http://localhost:5161/api/auth/register', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(registerData),
-            });
+            await authService.register(registerData);
 
-            if (!response.ok) {
-                const errorData = await response.json().catch(() => null);
-                throw new Error(errorData?.detail || 'Registration failed. Please check your credentials.');
-            }
-
-            navigate('/login');
+            navigate(APP_CONFIG.ROUTES.LOGIN);
         }
         catch (err: any){
             setError(err.message);
@@ -45,40 +39,43 @@ function Register() {
 
 
     return (
-        <div className="register-container">
-            <h2>Create an Account</h2>
+        <div className={styles.cardContainer}>
+            <h2 className={styles.title}>Create an Account</h2>
 
             {error && <p style={{color: 'red' }}>{error}</p>}
 
             <form onSubmit={handleSubmit}>
-                <div>
+                <div className={styles.inputGroup}>
                     <label>Name:</label>
                     <input
+                        className={styles.inputField}
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
                     />
                 </div>
-                <div>
+                <div className={styles.inputGroup}>
                     <label>Email:</label>
                     <input
+                        className={styles.inputField}
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
                     />
                 </div>
-                <div>
+                <div className={styles.inputGroup}>
                     <label>Password:</label>
                     <input
+                        className={styles.inputField}
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
                     />
                 </div>
-                <button type="submit">Register</button>
+                <button className={styles.submitButton} type="submit">Register</button>
             </form>
         </div>
     );

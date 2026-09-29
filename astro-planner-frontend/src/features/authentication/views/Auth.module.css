@@ -1,0 +1,54 @@
+.cardContainer {
+  background-color: #4a0e80;
+  border: 1px solid #590362;
+  border-radius: 12px;
+  padding: 2.5rem;
+  max-width: 450px;
+  margin: 3rem auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  color: #e5a3ed;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.inputField {
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #590362;
+  background-color: #250230;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.inputField:focus {
+  outline: none;
+  border-color: #e5a3ed;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #590362;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submitBtn:hover {
+  background-color: #7d0a8a;
+}

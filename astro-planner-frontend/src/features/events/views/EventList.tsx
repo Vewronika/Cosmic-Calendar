@@ -1,23 +1,45 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import type { Event } from '../../../types/events';
+import type { Event } from '@/types/events';
+import { APP_CONFIG } from '@/services/config'; 
+import styles from './EventList.module.css';
+import { eventService } from '../services/eventService';
 
 function EventList() {
   const [events, setEvents] = useState<Event[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('http://localhost:5161/api/events')
-      .then(response => response.json())
-      .then(data => setEvents(data))
-      .catch(error => console.error('Fetch failed:', error));
+    const loadEvents = async () => {
+      try {
+        const data = await eventService.getAllEvents();
+        setEvents(data);
+      } catch (err: any) {
+        setError(err.message);
+      }
+    };
+
+    loadEvents();
   }, []);
 
+  if (error) {
+    return (
+      <div className={styles.eventsList} style={{ textAlign: 'center', color: '#ff6b6b' }}>
+        <p>Failed to synchronize cosmic timeline data: {error}</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="events-list">
+    <div className={styles.eventsList}>
       {events.map(event => (
-        <Link to={`/events/${event.eventId}`} className="event-card" key={event.eventId}>
+        <Link 
+          to={`${APP_CONFIG.ROUTES.EVENTS}/${event.eventId}`} 
+          className={styles.eventCard} 
+          key={event.eventId}>
+
           <h3>{event.name}</h3>
-          <p>{event.startTime}</p>
+          <p>{new Date(event.startTime).toLocaleString()}</p>
           {event.description && <p>{event.description}</p>}
         </Link>
       ))}
