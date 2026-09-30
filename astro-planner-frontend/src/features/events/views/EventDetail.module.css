@@ -1,0 +1,56 @@
+.detailContainer {
+  background: rgba(74, 14, 128, 0.45);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 163, 237, 0.2);
+  border-radius: 12px;
+  padding: 2.5rem;
+  max-width: 650px;
+  margin: 3rem auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  color: #e5a3ed;
+}
+
+.backLink {
+  display: inline-block;
+  color: #ad80b2;
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  transition: color 0.15s ease;
+}
+
+.backLink:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.eventTitle {
+  color: #ffffff;
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(229, 163, 237, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+.infoRow {
+  font-size: 1.05rem;
+  margin-bottom: 0.8rem;
+  color: #ffffff;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.infoLabel {
+  color: #ad80b2;
+  font-weight: bold;
+}
+
+.descriptionBox {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: rgba(37, 2, 48, 0.5);
+  border-left: 4px solid #590362;
+  border-radius: 4px;
+  color: #ebb6f1;
+  line-height: 1.6;
+}

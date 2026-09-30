@@ -5,7 +5,7 @@ export interface LoginRequest {
   password: string;
 }
 
-export interface RegisterUserRequest {
+export interface RegisterRequest {
   name: string;
   email: string;
   password: string;
