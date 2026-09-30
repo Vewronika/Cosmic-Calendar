@@ -8,11 +8,11 @@ function Navbar() {
   const { user, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const closeMenu = () => setIsMenuOpen(false);
+  const logoutClick = () => { toggleMenu(); logout(); };
 
   return (
     <nav className={styles.navbarContainer}>
-      <Link to={APP_CONFIG.ROUTES.HOME} className={styles.brandLogo} onClick={closeMenu}>
+      <Link to={APP_CONFIG.ROUTES.HOME} className={styles.brandLogo} onClick={toggleMenu}>
         AstroPlanner
       </Link>
 
@@ -26,15 +26,15 @@ function Navbar() {
 
         {isMenuOpen && (
           <div className={styles.dropdownMenuCard}>
-            <Link to={APP_CONFIG.ROUTES.HOME} onClick={closeMenu}>Feed</Link>
-            <Link to={APP_CONFIG.ROUTES.STARS} onClick={closeMenu}>Star Catalog</Link>
+            <Link to={APP_CONFIG.ROUTES.HOME} onClick={toggleMenu}>Feed</Link>
+            <Link to={APP_CONFIG.ROUTES.STARS} onClick={toggleMenu}>Star Catalog</Link>
             
             {user ? (
               <>
-                <Link to={APP_CONFIG.ROUTES.PROFILE} onClick={closeMenu}>My Profile</Link>
+                <Link to={APP_CONFIG.ROUTES.PROFILE} onClick={toggleMenu}>My Profile</Link>
                 <hr className={styles.menuDivider} />
                 <button 
-                  onClick={() => { logout(); closeMenu(); }} 
+                  onClick={logoutClick} 
                   className={styles.dropdownLogoutBtn}
                 >
                   Log Out
@@ -43,8 +43,8 @@ function Navbar() {
             ) : (
               <>
                 <hr className={styles.menuDivider} />
-                <Link to={APP_CONFIG.ROUTES.LOGIN} onClick={closeMenu}>Sign In</Link>
-                <Link to={APP_CONFIG.ROUTES.REGISTER} onClick={closeMenu}>Create Account</Link>
+                <Link to={APP_CONFIG.ROUTES.LOGIN} onClick={toggleMenu}>Sign In</Link>
+                <Link to={APP_CONFIG.ROUTES.REGISTER} onClick={toggleMenu}>Create Account</Link>
               </>
             )}
           </div>
