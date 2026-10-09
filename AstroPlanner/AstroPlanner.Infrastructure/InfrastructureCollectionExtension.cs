@@ -24,6 +24,7 @@ namespace AstroPlanner.Infrastructure
                 services.AddDbContext<AstroPlannerDbContext>(options =>
                     options.UseSqlServer(_configuration.GetConnectionString("AstroPlannerDb")));
                 services.AddScoped<IEventRepository, EventRepository>();
+                services.AddScoped<ISpaceObjectRepository, SpaceObjectRepository>();
                 services.AddScoped<IPasswordHasher, PasswordHasher>();
                 services.AddScoped<IUserRepository, UserRepository>();
                 services.AddScoped<ITokenService, TokenService>();

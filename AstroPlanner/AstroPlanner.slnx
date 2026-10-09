@@ -2,6 +2,7 @@
   <Project Path="AstroPlanner.Api/AstroPlanner.Api.csproj" />
   <Project Path="AstroPlanner.ApiTests/AstroPlanner.ApiTests.csproj" Id="30fa9a43-233f-4568-929d-0c56162152d9" />
   <Project Path="AstroPlanner.Application/AstroPlanner.Application.csproj" />
+  <Project Path="AstroPlanner.AstronomyWorker/AstroPlanner.AstronomyWorker.csproj" Id="4f60cd93-9969-4d7d-8c33-f3913c19e66e" />
   <Project Path="AstroPlanner.Domain/AstroPlanner.Domain.csproj" />
   <Project Path="AstroPlanner.Infrastructure/AstroPlanner.Infrastructure.csproj" />
 </Solution>
