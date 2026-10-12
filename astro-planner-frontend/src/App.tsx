@@ -15,7 +15,7 @@ function App() {
     <div>
       <header className="hero-header">
         <div className="header-text">
-          <img src="/cat.avif" alt="logo" className="corner-image" />
+          <div className="corner-image"></div>
           <h1>Upcoming Events</h1>
           <p>What's happening in the sky, near you</p>
         </div>

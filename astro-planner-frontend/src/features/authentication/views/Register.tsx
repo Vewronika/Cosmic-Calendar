@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { APP_CONFIG } from '@/services/config';
 import styles from './Auth.module.css';
 import { authService } from '../services/authService';
@@ -12,13 +12,32 @@ function Register() {
       const [password, setPassword] = useState('');
       const [error, setError] = useState<string | null>(null);
 
+      const [isLoading, setIsLoading] = useState(false);
+
       const handleSubmit = async (e: React.SyntheticEvent) => {
         e.preventDefault();
         setError(null);
 
+      if (name.trim().length < 2) {
+          setError('Please enter your full name.');
+          return;
+        }
+
+      if (!email.includes('@')) {
+          setError('Please enter a structurally valid email address.');
+          return; 
+        }
+
+      if (password.length < 8) {
+        setError('Password must contain at least 8 characters.');
+        return; 
+      }
+
         console.log("Submitting registration for:", {name, email, password});
 
         try{
+            setIsLoading(true);
+
             const registerData = {
             name,
             email,
@@ -34,6 +53,9 @@ function Register() {
         }
         catch (err: any){
             setError(err.message);
+        }
+        finally {
+          setIsLoading(false);
         }
       }
 
@@ -52,6 +74,7 @@ function Register() {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
+                        disabled={isLoading}
                         required
                     />
                 </div>
@@ -62,6 +85,7 @@ function Register() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        disabled={isLoading}
                         required
                     />
                 </div>
@@ -72,11 +96,23 @@ function Register() {
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        disabled={isLoading}
                         required
                     />
                 </div>
-                <button className={styles.submitButton} type="submit">Register</button>
+                <button 
+                    className={styles.submitButton} 
+                    type="submit"
+                    disabled={isLoading}
+                    >
+                        {isLoading ? 'Creating Account...' : 'Register'}
+                    </button>
             </form>
+
+            <p style={{ marginTop: '1rem', textAlign: 'center' }}>
+              Already have an account? <Link to={APP_CONFIG.ROUTES.LOGIN} style={{ color: '#e5a3ed' }}>Sign in here</Link>
+            </p>
+            
         </div>
     );
 }

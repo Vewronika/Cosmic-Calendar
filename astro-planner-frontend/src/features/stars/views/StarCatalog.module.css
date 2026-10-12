@@ -1,0 +1,25 @@
+.catalogContainer {
+  padding: 2rem;
+  text-align: center;
+  color: #e5a3ed;
+}
+
+.catalogContainer h2 {
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.spaceBanner {
+  width: 100%;
+  max-width: 400px;
+  height: 250px;
+  margin: 2rem auto 0 auto;
+  border-radius: 8px;
+  border: 1px solid rgba(229, 163, 237, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  
+  background-image: url('/images1.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}

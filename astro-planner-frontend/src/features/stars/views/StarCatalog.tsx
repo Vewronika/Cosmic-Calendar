@@ -1,9 +1,12 @@
+import styles from './StarCatalog.module.css';
+
 function StarCatalog() {
   return (
-    <div className="page-placeholder">
+    <div className={styles.catalogContainer}>
       <h2>Star Catalog</h2>
       <p>Coming soon.</p>
-      <img src="/images1.jpg" alt="logo"/>
+      
+      <div className={styles.spaceBanner}></div>
     </div>
   );
 }

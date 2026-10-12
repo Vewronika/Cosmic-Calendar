@@ -8,9 +8,9 @@ export async function apiFetch<T>(endpoint: string, options: ApiOptions = {}): P
   const token = localStorage.getItem('token');
 
   const headers: HeadersInit = {
+    ...options.headers,
     'Content-Type': 'application/json',
     ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
-    ...options.headers,
   };
 
   const config: RequestInit = {
@@ -22,10 +22,27 @@ export async function apiFetch<T>(endpoint: string, options: ApiOptions = {}): P
   const response = await fetch(`${APP_CONFIG.API.BASE_URL}${endpoint}`, config);
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => null);
-    const errorMessage = errorData?.detail || `Network Error: ${response.status}`;
+    const errorText = await response.text().catch(() => '');
+    let errorMessage = `Network Error: ${response.status}`;
+    
+    try {
+      const errorData = JSON.parse(errorText);
+      errorMessage = errorData?.detail || errorData?.title || errorMessage;
+    } catch {
+      if (errorText && errorText.length < 100) errorMessage = errorText;
+    }
+    
     throw new Error(errorMessage);
   }
 
-  return response.json();
+  if (response.status === 204) {
+    return null as T; 
+  }
+
+  const contentType = response.headers.get('content-type');
+  if (contentType && contentType.includes('application/json')) {
+    return response.json();
+  }
+
+  return null as T;
 }
