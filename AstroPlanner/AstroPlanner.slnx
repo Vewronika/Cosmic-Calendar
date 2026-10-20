@@ -5,4 +5,5 @@
   <Project Path="AstroPlanner.AstronomyWorker/AstroPlanner.AstronomyWorker.csproj" Id="4f60cd93-9969-4d7d-8c33-f3913c19e66e" />
   <Project Path="AstroPlanner.Domain/AstroPlanner.Domain.csproj" />
   <Project Path="AstroPlanner.Infrastructure/AstroPlanner.Infrastructure.csproj" />
+  <Project Path="AstroPlanner.UnitTests/AstroPlanner.UnitTests.csproj" Id="4444f008-b91e-4810-859b-f5928f5ef142" />
 </Solution>

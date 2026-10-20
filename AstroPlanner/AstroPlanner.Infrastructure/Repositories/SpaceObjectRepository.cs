@@ -12,11 +12,13 @@ namespace AstroPlanner.Infrastructure.Repositories
         {
             _context = context;
         }
-        public async Task<ulong?> GetIdByTypeAsync(ObjectTypes type, CancellationToken cancellationToken = default)
-        {
-             var spaceObject = await _context.SpaceObjects.FirstOrDefaultAsync(s => s.ObjectType == type, cancellationToken);
 
-            return spaceObject?.SpaceObjectId;
+
+        public async Task<SpaceObject?> GetSpaceObjectByTypeAsync(ObjectTypes type, CancellationToken cancellationToken = default)
+        {
+             SpaceObject? spaceObject = await _context.SpaceObjects.FirstOrDefaultAsync(s => s.ObjectType == type, cancellationToken);
+
+            return spaceObject;
         }
     }
 }

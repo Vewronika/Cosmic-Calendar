@@ -1,6 +1,8 @@
 ﻿using AstroPlanner.Application.Interfaces.Repositories;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Domain;
+using Microsoft.Extensions.Configuration;
+using System.ComponentModel.DataAnnotations;
 
 namespace AstroPlanner.AstronomyWorker
 {
@@ -8,15 +10,22 @@ namespace AstroPlanner.AstronomyWorker
     {
         private readonly IServiceProvider _serviceProvider;
         private readonly ILogger<CelestialEventSchedulerWorker> _logger;
+        private readonly IConfiguration _configuration;
+        private static readonly TimeSpan DefaultDelay = TimeSpan.FromDays(30);
 
-        public CelestialEventSchedulerWorker(IServiceProvider serviceProvider, ILogger<CelestialEventSchedulerWorker> logger)
+        public CelestialEventSchedulerWorker(
+            IServiceProvider serviceProvider, 
+            ILogger<CelestialEventSchedulerWorker> logger,
+            IConfiguration configuration
+            )
         {
             _serviceProvider = serviceProvider;
             _logger = logger;
+            _configuration = configuration;
         }
-        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
-            while (!stoppingToken.IsCancellationRequested)
+            while (!cancellationToken.IsCancellationRequested)
             {
                 try
                 {
@@ -39,28 +48,12 @@ namespace AstroPlanner.AstronomyWorker
                                 continue;
                             }
 
-                            ulong targetSpaceObjectId = 0;
-
-                            switch (calculator.SupportedType)
-                            {
-                                case EventTypes.LunarPhase:
-                                    var moonId = await spaceObjectRepo.GetIdByTypeAsync(ObjectTypes.Moon, stoppingToken);
-                                    targetSpaceObjectId = moonId ?? 0;
-                                    break;
-                            }
-
-                            if (targetSpaceObjectId == 0)
-                            {
-                                _logger.LogWarning($"Could not find a valid database SpaceObject for {calculator.SupportedType}. Skipping.");
-                                continue;
-                            }
-
                             _logger.LogInformation($"Executing calculation strategy for {calculator.SupportedType}...");
 
                             IEnumerable<Event> calculatedEvents = await calculator.CalculateEventsAsync(
                                 startTime,
                                 endTime,
-                                targetSpaceObjectId
+                                cancellationToken
                             );
 
                             foreach (var ev in calculatedEvents)
@@ -68,7 +61,7 @@ namespace AstroPlanner.AstronomyWorker
                                 await eventRepo.AddEventAsync(ev);
                             }
 
-                            await eventRepo.SaveChangesAsync(stoppingToken);
+                            await eventRepo.SaveChangesAsync(cancellationToken);
                         }
 
 
@@ -81,9 +74,10 @@ namespace AstroPlanner.AstronomyWorker
                     _logger.LogError(ex, $"An error occurred during execution: {ex.Message}");
                 }
 
+                TimeSpan delayInterval = _configuration.GetValue<TimeSpan?>("WorkerSettings:ExecutionDelay") ?? DefaultDelay;
+                _logger.LogInformation($"Worker entering standby. Next execution in {delayInterval.TotalDays} days.");
 
-
-                await Task.Delay(TimeSpan.FromDays(30), stoppingToken);
+                await Task.Delay(delayInterval, cancellationToken);
             }
         }
     }

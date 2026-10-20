@@ -7,6 +7,6 @@ namespace AstroPlanner.Application.Interfaces.Repositories
 {
     public interface ISpaceObjectRepository
     {
-        Task<ulong?> GetIdByTypeAsync(ObjectTypes type, CancellationToken cancellationToken = default);
+        Task<SpaceObject?> GetSpaceObjectByTypeAsync(ObjectTypes type, CancellationToken cancellationToken = default);
     }
 }

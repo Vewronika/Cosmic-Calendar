@@ -9,8 +9,9 @@ namespace AstroPlanner.Application.Interfaces.Services
     public interface IEventsCalculator
     {
         EventTypes SupportedType { get; }
+        IReadOnlyCollection<ObjectTypes> CosmicObjectTypesInvolved { get; }
 
-        Task<IEnumerable<Event>> CalculateEventsAsync(DateTime start, DateTime end, ulong moonObjectId);
+        Task<IEnumerable<Event>> CalculateEventsAsync(DateTime start, DateTime end, CancellationToken cancellationToken);
 
     }
 }

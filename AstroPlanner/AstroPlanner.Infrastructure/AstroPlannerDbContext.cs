@@ -26,20 +26,6 @@ namespace AstroPlanner.Infrastructure
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<SpaceObject>().HasData(
-                    new SpaceObject
-                    {
-                        SpaceObjectId = 1,
-                        SpaceObjectName = "The Moon",
-                        ObjectType = ObjectTypes.Moon,
-                        Magnitude = -12.74,       
-                        Diameter = 3474.8,        
-                        Mass = 0.07342,           
-                        RightAscension = null,    
-                        Declination = null        
-                    }
-                );
-
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AstroPlannerDbContext).Assembly);
 
         }

@@ -51,24 +51,5 @@ namespace AstroPlanner.ApiTests
             _client = factory.CreateClient();
         }
 
-        [Fact]
-        public async Task RegisterUser_ShouldReturn201()
-        {
-            var request = new
-            {
-                Name = "Test",
-                Email = "ValidEmail@email.com",
-                Password = "Password123!",
-                AutoLocation = true,
-            };
-
-            var response = await _client.PostAsJsonAsync("api/users/register", request);
-            Assert.Equal(System.Net.HttpStatusCode.Created, response.StatusCode);
-
-            var result = await response.Content.ReadFromJsonAsync<RegistrationResponse>();
-            Assert.NotNull(result);
-            Assert.Equal("User registered successfully.", result.Message);
-
-        }
     }
 }

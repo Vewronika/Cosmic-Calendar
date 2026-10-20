@@ -22,7 +22,7 @@ namespace AstroPlanner.Infrastructure.Repositories.Astronomy
 
         public async Task<Event?> GetMoonEventById(ulong id) //add check for event type moon
         {
-            return await _context.Events.SingleOrDefaultAsync(e => e.EventId == id);
+            return await _context.Events.FirstOrDefaultAsync(e => e.EventId == id);
         }
     }
 }
