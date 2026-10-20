@@ -14,7 +14,6 @@ namespace AstroPlanner.Infrastructure.Services.AstronomyServices
     {
         private ISpaceObjectRepository _spaceObjectRepository;
         public EventTypes SupportedType => EventTypes.LunarPhase;
-        public IReadOnlyCollection<ObjectTypes> CosmicObjectTypesInvolved => [ObjectTypes.Moon];
         private readonly Dictionary<int, (string name, string description, EventTypes type)> _moonPhases
             = new Dictionary<int, (string, string, EventTypes)>
             {
