@@ -25,59 +25,67 @@ namespace AstroPlanner.AstronomyWorker
         }
         protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
-            while (!cancellationToken.IsCancellationRequested)
+            TimeSpan delayInterval = _configuration.GetValue<TimeSpan?>("WorkerSettings:ExecutionDelay") ?? DefaultDelay;
+
+            _logger.LogInformation($"Celestial background worker started with a cycle rate of {delayInterval.TotalDays} days.");
+
+            await ProcessCosmicEventsAsync(cancellationToken);
+
+            using PeriodicTimer timer = new PeriodicTimer(delayInterval);
+
+            while (await timer.WaitForNextTickAsync(cancellationToken))
             {
-                try
+                await ProcessCosmicEventsAsync(cancellationToken);
+            }
+        }
+
+
+        private async Task ProcessCosmicEventsAsync(CancellationToken cancellationToken)
+        {
+            try
+            {
+                using (IServiceScope scope = _serviceProvider.CreateScope())
                 {
-                    using (IServiceScope scope = _serviceProvider.CreateScope())
+                    var eventRepo = scope.ServiceProvider.GetRequiredService<IEventRepository>();
+                    IEnumerable<IEventsCalculator> calculators = scope.ServiceProvider.GetServices<IEventsCalculator>();
+
+
+                    foreach (var calculator in calculators)
                     {
-                        var eventRepo = scope.ServiceProvider.GetRequiredService<IEventRepository>();
-                        var spaceObjectRepo = scope.ServiceProvider.GetRequiredService<ISpaceObjectRepository>();
-                        IEnumerable<IEventsCalculator> calculators = scope.ServiceProvider.GetServices<IEventsCalculator>();
+                        DateTime? latestEventTime = await eventRepo.GetLatestEventStartTimeAsync(calculator.SupportedType);
+                        DateTime startTime = latestEventTime ?? DateTime.UtcNow;
+                        DateTime endTime = DateTime.UtcNow.AddYears(1);
 
-
-                        foreach(var calculator in calculators)
+                        if (startTime >= endTime)
                         {
-                            DateTime? latestEventTime = await eventRepo.GetLatestEventStartTimeAsync(calculator.SupportedType);
-                            DateTime startTime = latestEventTime ?? DateTime.UtcNow;
-                            DateTime endTime = DateTime.UtcNow.AddYears(1);
-
-                            if(startTime >= endTime)
-                            {
-                                _logger.LogInformation($"Calendar for {calculator.SupportedType} is already filled");
-                                continue;
-                            }
-
-                            _logger.LogInformation($"Executing calculation strategy for {calculator.SupportedType}...");
-
-                            IEnumerable<Event> calculatedEvents = await calculator.CalculateEventsAsync(
-                                startTime,
-                                endTime,
-                                cancellationToken
-                            );
-
-                            foreach (var ev in calculatedEvents)
-                            {
-                                await eventRepo.AddEventAsync(ev);
-                            }
-
-                            await eventRepo.SaveChangesAsync(cancellationToken);
+                            _logger.LogInformation($"Calendar for {calculator.SupportedType} is already filled");
+                            continue;
                         }
 
+                        _logger.LogInformation($"Executing calculation strategy for {calculator.SupportedType}...");
 
-                        _logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
+                        IEnumerable<Event> calculatedEvents = await calculator.CalculateEventsAsync(
+                            startTime,
+                            endTime,
+                            cancellationToken
+                        );
+
+                        foreach (var ev in calculatedEvents)
+                        {
+                            await eventRepo.AddEventAsync(ev);
+                        }
+
+                        await eventRepo.SaveChangesAsync(cancellationToken);
                     }
-                    
-                }
-                catch (Exception ex)
-                {
-                    _logger.LogError(ex, $"An error occurred during execution: {ex.Message}");
+
+
+                    _logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
                 }
 
-                TimeSpan delayInterval = _configuration.GetValue<TimeSpan?>("WorkerSettings:ExecutionDelay") ?? DefaultDelay;
-                _logger.LogInformation($"Worker entering standby. Next execution in {delayInterval.TotalDays} days.");
-
-                await Task.Delay(delayInterval, cancellationToken);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"An error occurred during execution: {ex.Message}");
             }
         }
     }

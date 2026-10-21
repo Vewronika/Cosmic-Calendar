@@ -23,46 +23,43 @@ namespace AstroPlanner.Infrastructure.Services.AstronomyServices
                 { 3, ("Third quarter", "The Moon is 50% illuminated on the left side. It rises around midnight and sets at noon.", EventTypes.LunarPhase) }
             };
 
-        public MoonEventService(ISpaceObjectRepository spaceObjectRepository) { _spaceObjectRepository = spaceObjectRepository; }
+        public MoonEventService(ISpaceObjectRepository spaceObjectRepository) { 
+            _spaceObjectRepository = spaceObjectRepository; 
+        }
         public async Task<IEnumerable<Event>> CalculateEventsAsync(DateTime startTime, DateTime endTime, CancellationToken cancellationToken)
         {
             var moon = await _spaceObjectRepository.GetSpaceObjectByTypeAsync(ObjectTypes.Moon, cancellationToken);
             if(moon == null) throw new InvalidOperationException("Could not find the Moon entity inside the database registry.");
 
-            return await Task.Run(() =>
+            var events = new List<Event>();
+
+            var currentAstroTime = new AstroTime(startTime.ToUniversalTime());
+            var endAstroTime = new AstroTime(endTime.ToUniversalTime());
+
+            var upcomingQuarters = Astronomy.MoonQuartersAfter(currentAstroTime).TakeWhile(mq => mq.time.ToUtcDateTime() < endAstroTime.ToUtcDateTime()); ;
+
+            foreach (var quarter in upcomingQuarters)
             {
+                Event @event;
 
-                var events = new List<Event>();
-
-                var currentAstroTime = new AstroTime(startTime.ToUniversalTime());
-                var endAstroTime = new AstroTime(endTime.ToUniversalTime());
-
-                var upcomingQuarters = Astronomy.MoonQuartersAfter(currentAstroTime).TakeWhile(mq => mq.time.ToUtcDateTime() < endAstroTime.ToUtcDateTime()); ;
-
-                foreach (var quarter in upcomingQuarters)
+                var moonLinker = new EventObject
                 {
-                    Event @event;
+                    SpaceObjectId = moon.SpaceObjectId
+                };
 
-                    var moonLinker = new EventObject
-                    {
-                        SpaceObjectId = moon.SpaceObjectId
-                    };
+                @event = new Event
+                {
+                    Name = _moonPhases[quarter.quarter].name,
+                    Description = _moonPhases[quarter.quarter].description,
+                    EventType = _moonPhases[quarter.quarter].type,
+                    StartTime = quarter.time.ToUtcDateTime(),
+                    EventObjects = new List<EventObject> { moonLinker }
+                };
 
-                    @event = new Event
-                    {
-                        Name = _moonPhases[quarter.quarter].name,
-                        Description = _moonPhases[quarter.quarter].description,
-                        EventType = _moonPhases[quarter.quarter].type,
-                        StartTime = quarter.time.ToUtcDateTime(),
-                        EventObjects = new List<EventObject> { moonLinker }
-                    };
+                events.Add(@event);
+            }
 
-                    events.Add(@event);
-                }
-
-                return events;
-
-            });
+            return events;
 
         }
     }
