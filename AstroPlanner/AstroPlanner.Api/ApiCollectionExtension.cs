@@ -1,6 +1,7 @@
 ﻿using AstroPlanner.Api.Middleware.Exceptions;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Services;
+using AstroPlanner.Infrastructure.Configurations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -63,7 +64,7 @@ namespace AstroPlanner.Api
                     });
 
                 services.AddAuthorization();
-
+                services.Configure<JwtSettings>(_configuration.GetSection("Jwt"));
 
                 return services;
             }

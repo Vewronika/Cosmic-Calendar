@@ -14,7 +14,6 @@ namespace AstroPlanner.Infrastructure
             {
                 new SpaceObject
                 {
-                    SpaceObjectId = 1,
                     SpaceObjectName = "The Moon",
                     ObjectType = ObjectTypes.Moon,
                     Magnitude = -12.74,
@@ -25,7 +24,6 @@ namespace AstroPlanner.Infrastructure
                 },
                 new SpaceObject
                 {
-                    SpaceObjectId = 2,
                     SpaceObjectName = "The Sun",
                     ObjectType = ObjectTypes.Sun,
                     Magnitude = -26.74,
@@ -36,9 +34,9 @@ namespace AstroPlanner.Infrastructure
                 }
             };
 
-            foreach(var spaceObject in defaultObjects)
+            foreach (var spaceObject in defaultObjects)
             {
-                var existingObj = await context.Set<SpaceObject>().FirstOrDefaultAsync(s => s.SpaceObjectId == spaceObject.SpaceObjectId);
+                var existingObj = await context.Set<SpaceObject>().FirstOrDefaultAsync(s => s.ObjectType == spaceObject.ObjectType);
 
                 if(existingObj == null)
                 {

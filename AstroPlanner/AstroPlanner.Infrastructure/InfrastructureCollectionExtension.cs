@@ -2,23 +2,20 @@
 using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Services;
+using AstroPlanner.Infrastructure.Configurations;
 using AstroPlanner.Infrastructure.Repositories;
 using AstroPlanner.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Microsoft.Extensions.Options;
 
 namespace AstroPlanner.Infrastructure
 {
     public static class InfrastructureCollectionExtension
-    {
+    {        
         extension(IServiceCollection services)
         {
-
-            //Update to IOptions
             public IServiceCollection AddInfrastructure(IConfiguration _configuration)
             {
                 services.AddDbContext<AstroPlannerDbContext>(options =>

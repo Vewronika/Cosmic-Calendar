@@ -1,7 +1,9 @@
 ﻿using AstroPlanner.Application.Interfaces.Repositories;
 using AstroPlanner.Application.Interfaces.Services;
+using AstroPlanner.AstronomyWorker.Configurations;
 using AstroPlanner.Domain;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 using System.ComponentModel.DataAnnotations;
 
 namespace AstroPlanner.AstronomyWorker
@@ -10,22 +12,22 @@ namespace AstroPlanner.AstronomyWorker
     {
         private readonly IServiceProvider _serviceProvider;
         private readonly ILogger<CelestialEventSchedulerWorker> _logger;
-        private readonly IConfiguration _configuration;
-        private static readonly TimeSpan DefaultDelay = TimeSpan.FromDays(30);
+        private readonly WorkerSettings _settings;
 
         public CelestialEventSchedulerWorker(
             IServiceProvider serviceProvider, 
             ILogger<CelestialEventSchedulerWorker> logger,
-            IConfiguration configuration
+            IConfiguration configuration,
+            IOptions<WorkerSettings> options
             )
         {
             _serviceProvider = serviceProvider;
             _logger = logger;
-            _configuration = configuration;
+            _settings = options.Value;
         }
         protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
-            TimeSpan delayInterval = _configuration.GetValue<TimeSpan?>("WorkerSettings:ExecutionDelay") ?? DefaultDelay;
+            TimeSpan delayInterval = _settings.ExecutionDelay;
 
             _logger.LogInformation($"Celestial background worker started with a cycle rate of {delayInterval.TotalDays} days.");
 
@@ -54,7 +56,7 @@ namespace AstroPlanner.AstronomyWorker
                     {
                         DateTime? latestEventTime = await eventRepo.GetLatestEventStartTimeAsync(calculator.SupportedType);
                         DateTime startTime = latestEventTime ?? DateTime.UtcNow;
-                        DateTime endTime = DateTime.UtcNow.AddYears(1);
+                        DateTime endTime = DateTime.UtcNow.AddMonths(_settings.ForecastWindowMonths);
 
                         if (startTime >= endTime)
                         {

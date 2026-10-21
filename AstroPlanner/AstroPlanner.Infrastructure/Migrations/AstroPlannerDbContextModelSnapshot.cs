@@ -149,17 +149,6 @@ namespace AstroPlanner.Infrastructure.Migrations
                     b.HasKey("SpaceObjectId");
 
                     b.ToTable("SpaceObjects");
-
-                    b.HasData(
-                        new
-                        {
-                            SpaceObjectId = 1m,
-                            Diameter = 3474.8000000000002,
-                            Magnitude = -12.74,
-                            Mass = 0.073419999999999999,
-                            ObjectType = 1,
-                            SpaceObjectName = "The Moon"
-                        });
                 });
 
             modelBuilder.Entity("AstroPlanner.Domain.Subscription", b =>

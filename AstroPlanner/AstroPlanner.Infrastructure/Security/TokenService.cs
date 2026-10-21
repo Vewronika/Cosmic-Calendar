@@ -1,6 +1,8 @@
 ﻿using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Domain;
+using AstroPlanner.Infrastructure.Configurations;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
@@ -12,19 +14,16 @@ namespace AstroPlanner.Infrastructure.Security
 {
     public class TokenService : ITokenService
     {
-        private readonly IConfiguration _configuration;
-        public TokenService(IConfiguration configuration)
+        private readonly JwtSettings _jwtSettings;
+        public TokenService(
+            IOptions<JwtSettings> jwtOptions
+            )
         {
-            _configuration = configuration;
+            _jwtSettings = jwtOptions.Value;
         }
         public string GenerateAccessToken(ulong userId)
         {
-            string secretKey = _configuration["Jwt:SecretKey"]!;
-            string issuer = _configuration["Jwt:Issuer"]!;
-            string audience = _configuration["Jwt:Audience"]!;
-
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
-
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.SecretKey));
             var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var claims = new[]
@@ -32,18 +31,12 @@ namespace AstroPlanner.Infrastructure.Security
                 new Claim(ClaimTypes.NameIdentifier, userId.ToString())
             };
 
-            var acessExpirationMinutes = _configuration["Jwt:AccessTokenExpirationMinutes"];
-            if (!double.TryParse(acessExpirationMinutes, out double expiration))
-            {
-                expiration = 15;
-            }
-
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
-                Expires = DateTime.UtcNow.AddMinutes(expiration),
-                Issuer = issuer,
-                Audience = audience,
+                Expires = DateTime.UtcNow.AddMinutes(_jwtSettings.AccessTokenExpirationMinutes),
+                Issuer = _jwtSettings.Issuer,
+                Audience = _jwtSettings.Audience,
                 SigningCredentials = credentials
             };
 

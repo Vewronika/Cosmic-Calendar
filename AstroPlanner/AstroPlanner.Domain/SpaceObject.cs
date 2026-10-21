@@ -11,7 +11,7 @@ namespace AstroPlanner.Domain
         public required ObjectTypes ObjectType { get; set; }
         public double? Magnitude { get; set; }
         public double? Diameter { get; set; }
-        public double? Mass { get; set; }
+        public double? Mass { get; set; } // in kg
         public double? RightAscension { get; set; }  // typically stored as degrees or decimal hours
         public double? Declination { get; set; }     // degrees, -90 to +90
         public ICollection<EventObject> EventObjects { get; set; } = [ ];

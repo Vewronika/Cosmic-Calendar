@@ -23,4 +23,8 @@
     <ProjectReference Include="..\AstroPlanner.Infrastructure\AstroPlanner.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Configurations\" />
+  </ItemGroup>
+
 </Project>
