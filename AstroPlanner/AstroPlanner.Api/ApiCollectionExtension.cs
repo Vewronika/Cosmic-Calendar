@@ -2,6 +2,7 @@
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -20,7 +21,11 @@ namespace AstroPlanner.Api
                 {
                     options.AddPolicy("AllowReactApp", policy =>
                     {
-                        policy.WithOrigins("http://localhost:5173")
+                        var allowedOrigins = _configuration.GetSection("AllowedOrigins").Get<string[]>()
+                            ?? new[] { "http://localhost:5173" };
+
+
+                        policy.WithOrigins(allowedOrigins)
                               .AllowAnyMethod()
                               .AllowAnyHeader()
                               .AllowCredentials();
@@ -53,7 +58,7 @@ namespace AstroPlanner.Api
                             ValidAudience = _configuration["Jwt:Audience"],
                             IssuerSigningKey = new SymmetricSecurityKey(
                                 Encoding.UTF8.GetBytes(_configuration["Jwt:SecretKey"]!)),
-                            ClockSkew = TimeSpan.Zero  // Disable the default 5-minute grace period
+                            ClockSkew = TimeSpan.Zero 
                         };
                     });
 
