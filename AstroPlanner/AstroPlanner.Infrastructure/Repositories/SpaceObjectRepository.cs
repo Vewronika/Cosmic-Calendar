@@ -16,9 +16,7 @@ namespace AstroPlanner.Infrastructure.Repositories
 
         public async Task<SpaceObject?> GetSpaceObjectByTypeAsync(ObjectTypes type, CancellationToken cancellationToken = default)
         {
-             SpaceObject? spaceObject = await _context.SpaceObjects.FirstOrDefaultAsync(s => s.ObjectType == type, cancellationToken);
-
-            return spaceObject;
+             return await _context.SpaceObjects.FirstOrDefaultAsync(s => s.ObjectType == type, cancellationToken);
         }
     }
 }
