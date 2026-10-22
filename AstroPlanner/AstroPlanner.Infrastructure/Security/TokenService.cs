@@ -15,9 +15,7 @@ namespace AstroPlanner.Infrastructure.Security
     public class TokenService : ITokenService
     {
         private readonly JwtSettings _jwtSettings;
-        public TokenService(
-            IOptions<JwtSettings> jwtOptions
-            )
+        public TokenService(IOptions<JwtSettings> jwtOptions)
         {
             _jwtSettings = jwtOptions.Value;
         }

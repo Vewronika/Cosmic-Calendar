@@ -17,7 +17,6 @@ namespace AstroPlanner.AstronomyWorker
         public CelestialEventSchedulerWorker(
             IServiceProvider serviceProvider, 
             ILogger<CelestialEventSchedulerWorker> logger,
-            IConfiguration configuration,
             IOptions<WorkerSettings> options
             )
         {
