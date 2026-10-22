@@ -2,9 +2,6 @@
 using AstroPlanner.Infrastructure;
 using AstroPlanner.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Client;
-using Xunit;
-using System;
 
 namespace AstroPlanner.Tests
 {
