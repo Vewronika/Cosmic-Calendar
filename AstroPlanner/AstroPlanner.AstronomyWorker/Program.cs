@@ -5,11 +5,8 @@ using AstroPlanner.Infrastructure;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-builder.Services.Configure<WorkerSettings>(
-    builder.Configuration.GetSection("WorkerSettings"));
-
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddWorkerStrategies();
+builder.Services.AddWorkerStrategies(builder.Configuration);
 builder.Services.AddHostedService<CelestialEventSchedulerWorker>();
 builder.Services.AddApplication();
 

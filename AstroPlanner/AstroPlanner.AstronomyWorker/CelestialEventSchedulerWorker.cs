@@ -26,7 +26,7 @@ namespace AstroPlanner.AstronomyWorker
         }
         protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
-            TimeSpan delayInterval = _settings.ExecutionDelay;
+            TimeSpan delayInterval = TimeSpan.FromDays(_settings.ExecutionDelay);
 
             _logger.LogInformation($"Celestial background worker started with a cycle rate of {delayInterval.TotalDays} days.");
 
@@ -38,7 +38,7 @@ namespace AstroPlanner.AstronomyWorker
             {
                 await ProcessCosmicEventsAsync(cancellationToken);
             }
-        }
+        } 
 
 
         private async Task ProcessCosmicEventsAsync(CancellationToken cancellationToken)
