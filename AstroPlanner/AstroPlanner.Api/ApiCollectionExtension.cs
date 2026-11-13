@@ -1,15 +1,9 @@
 ﻿using AstroPlanner.Api.Configurations;
 using AstroPlanner.Api.Middleware.Exceptions;
-using AstroPlanner.Application.Interfaces.Services;
-using AstroPlanner.Application.Services;
 using AstroPlanner.Infrastructure.Configurations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace AstroPlanner.Api

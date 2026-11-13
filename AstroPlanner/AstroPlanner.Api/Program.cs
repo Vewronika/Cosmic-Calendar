@@ -1,4 +1,5 @@
 ﻿using AstroPlanner.Api;
+using AstroPlanner.Api.Configurations;
 using AstroPlanner.Api.Extensions;
 using AstroPlanner.Application;
 using AstroPlanner.Infrastructure;
@@ -25,7 +26,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseCors("AllowReactApp");
+app.UseCors(CorsSettings.PolicyName);
 
 app.UseAuthentication();
 app.UseAuthorization();
