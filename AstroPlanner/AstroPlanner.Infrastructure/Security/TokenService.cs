@@ -1,6 +1,6 @@
 ﻿using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Domain;
-using AstroPlanner.Infrastructure.Configurations;
+using AstroPlanner.Infrastructure.Configurations.Settings;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;

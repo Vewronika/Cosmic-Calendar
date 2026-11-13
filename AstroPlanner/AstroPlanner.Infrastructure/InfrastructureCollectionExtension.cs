@@ -3,6 +3,7 @@ using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Services;
 using AstroPlanner.Infrastructure.Configurations;
+using AstroPlanner.Infrastructure.Configurations.Settings;
 using AstroPlanner.Infrastructure.Repositories;
 using AstroPlanner.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
@@ -18,8 +19,18 @@ namespace AstroPlanner.Infrastructure
         {
             public IServiceCollection AddInfrastructure(IConfiguration _configuration)
             {
-                services.AddDbContext<AstroPlannerDbContext>(options =>
-                    options.UseSqlServer(_configuration.GetConnectionString("AstroPlannerDb")));
+                services.AddOptions<ConnectionStrings>()
+                    .Bind(_configuration.GetSection(ConnectionStrings.SectionName))
+                    .ValidateDataAnnotations()
+                    .ValidateOnStart();
+
+                services.AddDbContext<AstroPlannerDbContext>((serviceProvider, options) =>
+                {
+                    var dbSettings = serviceProvider.GetRequiredService<IOptions<DatabaseSettings>>().Value;
+                    options.UseSqlServer(dbSettings.AstroPlannerDb);
+                });
+
+
                 services.AddScoped<IEventRepository, EventRepository>();
                 services.AddScoped<ISpaceObjectRepository, SpaceObjectRepository>();
                 services.AddScoped<IPasswordHasher, PasswordHasher>();
