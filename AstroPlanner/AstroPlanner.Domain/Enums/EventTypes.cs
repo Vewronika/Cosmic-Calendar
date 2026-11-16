@@ -6,6 +6,9 @@ namespace AstroPlanner.Domain
 {
     public enum EventTypes
     {
+        FullMoon,
+        NewMoon,
+        LunarPhase,
         MeteorShower,
         LunarEclipse,
         SolarEclipse,
@@ -17,6 +20,5 @@ namespace AstroPlanner.Domain
         Transit,
         Equinox,
         Solstice,
-        LunarPhase,
     }
 }

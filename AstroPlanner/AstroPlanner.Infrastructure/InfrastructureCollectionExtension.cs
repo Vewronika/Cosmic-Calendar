@@ -2,28 +2,37 @@
 using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Services;
+using AstroPlanner.Infrastructure.Configurations;
+using AstroPlanner.Infrastructure.Configurations.Settings;
 using AstroPlanner.Infrastructure.Repositories;
 using AstroPlanner.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Microsoft.Extensions.Options;
 
 namespace AstroPlanner.Infrastructure
 {
     public static class InfrastructureCollectionExtension
-    {
+    {        
         extension(IServiceCollection services)
         {
-
-            //Update to IOptions
             public IServiceCollection AddInfrastructure(IConfiguration _configuration)
             {
-                services.AddDbContext<AstroPlannerDbContext>(options =>
-                    options.UseSqlServer(_configuration.GetConnectionString("AstroPlannerDb")));
+                services.AddOptions<ConnectionStrings>()
+                    .Bind(_configuration.GetSection(ConnectionStrings.SectionName))
+                    .ValidateDataAnnotations()
+                    .ValidateOnStart();
+
+                services.AddDbContext<AstroPlannerDbContext>((serviceProvider, options) =>
+                {
+                    var dbSettings = serviceProvider.GetRequiredService<IOptions<ConnectionStrings>>().Value;
+                    options.UseSqlServer(dbSettings.AstroPlannerDb);
+                });
+
+
                 services.AddScoped<IEventRepository, EventRepository>();
+                services.AddScoped<ISpaceObjectRepository, SpaceObjectRepository>();
                 services.AddScoped<IPasswordHasher, PasswordHasher>();
                 services.AddScoped<IUserRepository, UserRepository>();
                 services.AddScoped<ITokenService, TokenService>();
