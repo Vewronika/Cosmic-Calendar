@@ -3,74 +3,93 @@ import type { User } from '@/types/user';
 
 interface AuthContextType {
   user: User | null;
-  token: string | null;
-  login: (user: User, token: string) => void;
+  login: (user: User, accessToken: string) => void;
   logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-
   const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-useEffect(() => {
-  try {
-    const savedToken = localStorage.getItem('token');
-    const savedUser = localStorage.getItem('user');
+  useEffect(() => {
+    try {
+      const savedToken = localStorage.getItem('token');
+      const savedUser = localStorage.getItem('user');
 
-    if (!savedToken || !savedUser) {
+      // A session needs both values. Clear a partial session rather than
+      // leaving mismatched data in localStorage.
+      if (!savedToken || !savedUser) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        return;
+      }
+
+      const parsedUser: unknown = JSON.parse(savedUser);
+
+      if (!isStoredUser(parsedUser)) {
+        throw new Error('Stored user data has an unexpected shape.');
+      }
+
+      setUser(parsedUser);
+    } catch {
+      // If storage cannot be read or the saved JSON is invalid, start logged out.
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      return;
+      setUser(null);
+    } finally {
+      // The application must leave its initial loading state in every case.
+      setLoading(false);
     }
-
-    const parsedUser: User = JSON.parse(savedUser);
-
-    setToken(savedToken);
-    setUser(parsedUser);
-  } catch {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setToken(null);
-    setUser(null);
-  } finally {
-    setLoading(false);
-  }
-}, []);
-
+  }, []);
 
   const login = (userData: User, accessToken: string) => {
-    setUser(userData);
-    setToken(accessToken);
-    
     localStorage.setItem('token', accessToken);
-    localStorage.setItem('user', JSON.stringify(userData)); 
+    localStorage.setItem('user', JSON.stringify(userData));
+    setUser(userData);
   };
 
   const logout = () => {
     setUser(null);
-    setToken(null);
-
     localStorage.removeItem('token');
     localStorage.removeItem('user');
   };
 
   if (loading) {
-    return <p>Loading application...</p>; 
+    return <p>Loading application...</p>;
   }
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
+    <AuthContext.Provider value={{ user, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
+function isStoredUser(value: unknown): value is User {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+
+  const candidate = value as Record<string, unknown>;
+
+  return (
+    typeof candidate.userId === 'number' &&
+    typeof candidate.name === 'string' &&
+    typeof candidate.email === 'string' &&
+    typeof candidate.autoLocation === 'boolean' &&
+    Array.isArray(candidate.locations) &&
+    Array.isArray(candidate.subscriptions)
+  );
+}
+
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) throw new Error('useAuth must be used within an AuthProvider');
+
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+
   return context;
 }

@@ -1,62 +1,297 @@
-.detailContainer {
-  background: rgba(74, 14, 128, 0.45);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(229, 163, 237, 0.2);
-  border-radius: 12px;
-  padding: 2.5rem;
-  max-width: 650px;
-  margin: 3rem auto;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  color: #e5a3ed;
+.detailPage {
+  width: 100%;
 }
 
 .backLink {
-  display: inline-block;
-  color: #ad80b2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 27px;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  font-weight: 550;
   text-decoration: none;
-  font-size: 0.95rem;
-  margin-bottom: 1.5rem;
-  transition: color 0.15s ease;
+  transition: color 150ms ease;
 }
 
 .backLink:hover {
-  color: #ffffff;
-  text-decoration: underline;
+  color: var(--color-accent);
+}
+
+.detailHero {
+  position: relative;
+  display: flex;
+  min-height: 270px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  padding: 38px 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 82% 45%, rgba(80, 135, 164, 0.2), transparent 16rem),
+    linear-gradient(120deg, rgba(20, 42, 64, 0.96), rgba(13, 27, 45, 0.96));
+  box-shadow: var(--shadow-card);
+}
+
+.detailHeroCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.eventType {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border: 1px solid rgba(182, 168, 238, 0.22);
+  border-radius: 999px;
+  background: rgba(182, 168, 238, 0.08);
+  color: #c3b9f4;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.eventType span {
+  color: var(--color-accent);
 }
 
 .eventTitle {
-  color: #ffffff;
+  margin: 18px 0 10px;
+  color: var(--color-text);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 650;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+
+.heroSubtitle {
+  max-width: 520px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.96rem;
+}
+
+.detailOrb {
+  position: relative;
+  display: grid;
+  width: 180px;
+  height: 180px;
+  flex: 0 0 180px;
+  place-items: center;
+  border: 1px solid rgba(128, 213, 238, 0.2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(128, 213, 238, 0.09), transparent 67%);
+}
+
+.detailOrb::before,
+.detailOrb::after,
+.detailOrbRing {
+  position: absolute;
+  border: 1px solid rgba(128, 213, 238, 0.25);
+  border-radius: 50%;
+  content: "";
+}
+
+.detailOrb::before {
+  inset: 20px -17px;
+  transform: rotate(-31deg);
+}
+
+.detailOrb::after {
+  inset: -15px 34px;
+  border-color: rgba(182, 168, 238, 0.25);
+  transform: rotate(38deg);
+}
+
+.detailOrbRing {
+  inset: 40px;
+  border-color: rgba(128, 213, 238, 0.42);
+  box-shadow: 0 0 35px rgba(77, 184, 220, 0.13);
+}
+
+.detailOrbCore {
+  position: relative;
+  z-index: 1;
+  color: #c7f1fb;
   font-size: 2.2rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid rgba(229, 163, 237, 0.2);
-  padding-bottom: 0.5rem;
+  text-shadow: 0 0 24px rgba(128, 213, 238, 0.8);
 }
 
-.infoRow {
-  font-size: 1.05rem;
-  margin-bottom: 0.8rem;
-  color: #ffffff;
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.infoCard,
+.descriptionCard {
+  min-width: 0;
+  padding: 27px;
+  border: 1px solid var(--color-border);
+  border-radius: 19px;
+  background: var(--color-surface);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.cardHeading {
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
 }
 
-.infoLabel {
-  color: #ad80b2;
-  font-weight: bold;
+.cardIcon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(128, 213, 238, 0.22);
+  border-radius: 13px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 1.25rem;
 }
 
-.descriptionBox {
-  margin-top: 1.5rem;
-  padding: 1.2rem;
-  background: rgba(37, 2, 48, 0.5);
-  border-left: 4px solid #590362;
-  border-radius: 4px;
-  color: #ebb6f1;
-  line-height: 1.6;
+.cardEyebrow {
+  display: block;
+  color: var(--color-subtle);
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.cardHeading h2,
+.descriptionCard h2 {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.timeList {
+  margin: 0;
+}
+
+.timeRow {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.timeRow dt {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.timeRow dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.timezoneNote {
+  margin: 13px 0 0;
+  color: var(--color-subtle);
+  font-size: 0.7rem;
+}
+
+.descriptionCard h2 {
+  margin-top: 7px;
+  font-size: 1.45rem;
+}
+
+.descriptionCard p {
+  margin: 17px 0 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.descriptionCard .mutedDescription {
+  color: var(--color-subtle);
+  font-style: italic;
+}
+
+.statePanel {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 30px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 20px;
+  background: rgba(15, 29, 47, 0.56);
+  text-align: center;
+}
+
+.loadingOrb {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(128, 213, 238, 0.26);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 1.3rem;
 }
 
 .errorMessage {
-  color: #ffb3b3;
-  margin-bottom: 1rem;
+  margin: 0;
+  color: var(--color-danger);
   overflow-wrap: anywhere;
+}
+
+.statePanel .backLink {
+  margin: 8px 0 0;
+}
+
+@media (max-width: 760px) {
+  .detailHero {
+    min-height: 230px;
+    padding: 30px;
+  }
+
+  .detailOrb {
+    width: 130px;
+    height: 130px;
+    flex-basis: 130px;
+  }
+
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .detailHero {
+    padding: 25px 22px;
+  }
+
+  .detailOrb {
+    display: none;
+  }
+
+  .infoCard,
+  .descriptionCard {
+    padding: 22px;
+  }
+
+  .timeRow {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
 }

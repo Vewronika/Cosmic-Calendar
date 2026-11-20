@@ -1,0 +1,199 @@
+.catalogPage {
+  width: 100%;
+}
+
+.catalogIntro {
+  max-width: 700px;
+  padding: 18px 6px 38px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-accent);
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.19em;
+}
+
+.eyebrow span {
+  font-size: 1rem;
+}
+
+.catalogIntro h1 {
+  margin: 20px 0 15px;
+  font-size: clamp(2.8rem, 6vw, 4.7rem);
+  font-weight: 650;
+  letter-spacing: -0.07em;
+  line-height: 1.02;
+}
+
+.catalogIntro h1 em {
+  color: var(--color-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.catalogIntro p {
+  max-width: 470px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+.comingSoonCard {
+  position: relative;
+  display: grid;
+  min-height: 350px;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 48px;
+  overflow: hidden;
+  padding: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 23% 50%, rgba(86, 133, 160, 0.14), transparent 16rem),
+    linear-gradient(135deg, rgba(20, 40, 62, 0.96), rgba(11, 24, 40, 0.96));
+  box-shadow: var(--shadow-card);
+}
+
+.orbitArtwork {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  justify-self: center;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(128, 213, 238, 0.25);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbitOne {
+  width: 110px;
+  height: 110px;
+  border-color: rgba(128, 213, 238, 0.4);
+  box-shadow: 0 0 35px rgba(77, 184, 220, 0.12);
+}
+
+.orbitTwo {
+  width: 190px;
+  height: 190px;
+  transform: translate(-50%, -50%) rotate(54deg) scaleY(0.55);
+}
+
+.orbitThree {
+  width: 230px;
+  height: 230px;
+  border-color: rgba(182, 168, 238, 0.24);
+  transform: translate(-50%, -50%) rotate(-36deg) scaleY(0.58);
+}
+
+.catalogStar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #d6f6ff;
+  font-size: 2.4rem;
+  text-shadow: 0 0 28px rgba(128, 213, 238, 0.9);
+  transform: translate(-50%, -50%);
+}
+
+.orbitDot {
+  position: absolute;
+  top: 39px;
+  right: 33px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #d5cfff;
+  border-radius: 50%;
+  background: #7776ad;
+  box-shadow: 0 0 16px rgba(182, 168, 238, 0.7);
+}
+
+.statusContent {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(128, 213, 238, 0.2);
+  border-radius: 999px;
+  background: rgba(128, 213, 238, 0.07);
+  color: var(--color-accent);
+  font-size: 0.63rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.statusPill span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px rgba(128, 213, 238, 0.8);
+}
+
+.statusContent h2 {
+  margin: 19px 0 10px;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+}
+
+.statusContent p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+.smallNote {
+  display: block;
+  margin-top: 26px;
+  color: var(--color-subtle);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+@media (max-width: 760px) {
+  .comingSoonCard {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 32px;
+  }
+
+  .orbitArtwork {
+    width: 200px;
+    height: 200px;
+  }
+
+  .orbitThree {
+    width: 190px;
+    height: 190px;
+  }
+
+  .orbitTwo {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .comingSoonCard {
+    padding: 25px 22px;
+  }
+}

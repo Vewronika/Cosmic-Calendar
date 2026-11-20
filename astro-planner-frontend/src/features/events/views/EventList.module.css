@@ -1,54 +1,432 @@
-.eventsList {
+.eventsPage {
+  width: 100%;
+}
+
+.pageIntro {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 2rem;
-  max-width: 700px;
-  margin: 0 auto;
+  min-height: 300px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 18px 6px 48px;
+  overflow: hidden;
+}
+
+.introCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.eyebrow,
+.sectionEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-accent);
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.19em;
+}
+
+.eyebrow span {
+  font-size: 1rem;
+}
+
+.introCopy h1 {
+  margin: 20px 0 15px;
+  color: var(--color-text);
+  font-size: clamp(2.65rem, 6vw, 4.7rem);
+  font-weight: 650;
+  letter-spacing: -0.07em;
+  line-height: 1.03;
+}
+
+.introCopy h1 span {
+  color: var(--color-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+
+.introCopy p {
+  max-width: 470px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1.02rem;
+}
+
+.skyIllustration {
+  position: relative;
+  width: 300px;
+  min-width: 240px;
+  height: 260px;
+  margin-right: 35px;
+}
+
+.skyOrbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(128, 213, 238, 0.22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+
+.skyOrbitOuter {
+  width: 280px;
+  height: 150px;
+}
+
+.skyOrbitInner {
+  width: 210px;
+  height: 210px;
+  border-color: rgba(182, 168, 238, 0.2);
+  transform: translate(-50%, -50%) rotate(42deg);
+}
+
+.skyPlanet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  border: 1px solid rgba(185, 231, 244, 0.42);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(196, 239, 248, 0.85), transparent 5%),
+    radial-gradient(circle at 35% 32%, #4f839d 0%, #274b67 42%, #172a46 75%);
+  box-shadow: 0 0 50px rgba(77, 184, 220, 0.22), inset -16px -12px 24px rgba(5, 12, 24, 0.55);
+  transform: translate(-50%, -50%);
+}
+
+.skySparkle {
+  position: absolute;
+  top: 25px;
+  right: 42px;
+  color: #d7d2ff;
+  font-size: 1.3rem;
+}
+
+.skySmallStar {
+  position: absolute;
+  bottom: 42px;
+  left: 25px;
+  color: var(--color-accent);
+  font-size: 2rem;
+}
+
+.skyCaption {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  color: var(--color-subtle);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.eventsSection {
+  padding-top: 26px;
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.sectionHeading h2 {
+  margin: 5px 0 0;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+
+.sectionEyebrow {
+  color: var(--color-subtle);
+  font-size: 0.63rem;
+}
+
+.eventCount {
+  padding: 6px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.76rem;
+}
+
+.eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .eventCard {
-  display: block;
-  background-color: #ffffff;
-  color: #590362;
-  border: 1px solid #590362;
-  border-radius: 8px;
-  padding: 1.2rem 1.5rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  position: relative;
+  display: grid;
+  min-height: 190px;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 19px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(20, 39, 61, 0.92), rgba(13, 27, 44, 0.88));
+  color: var(--color-text);
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
 .eventCard:hover {
-  border-color: #e5a3ed;
-  transform: translateY(-1px);
+  transform: translateY(-4px);
+  border-color: rgba(128, 213, 238, 0.48);
+  background: linear-gradient(145deg, rgba(25, 49, 74, 0.98), rgba(14, 31, 51, 0.95));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
 }
 
 .eventCard:focus-visible {
-  outline: 2px solid #e5a3ed;
-  outline-offset: 3px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
-.eventCard h3 {
-  color: #590362;
-  font-size: 1.3rem;
-  margin-bottom: 0.4rem;
+.dateTile {
+  display: flex;
+  width: 76px;
+  min-height: 100px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  border: 1px solid rgba(128, 213, 238, 0.2);
+  border-radius: 13px;
+  background: rgba(128, 213, 238, 0.065);
 }
 
-.eventCard p {
-  color: #333333;
-  font-size: 0.95rem;
-  margin-top: 0.35rem;
+.dateTile span {
+  color: var(--color-accent);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
 }
 
-.statusMessage {
-  max-width: 700px;
-  margin: 2rem auto;
-  padding: 2rem;
+.dateTile strong {
+  color: var(--color-text);
+  font-size: 1.85rem;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  line-height: 1.3;
+}
+
+.dateTile small {
+  color: var(--color-subtle);
+  font-size: 0.66rem;
+}
+
+.cardContent {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.cardTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eventType {
+  display: inline-flex;
+  max-width: calc(100% - 30px);
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  color: var(--color-lavender);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eventType span {
+  color: var(--color-accent);
+}
+
+.cardArrow {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.eventCard:hover .cardArrow {
+  transform: translate(2px, -2px);
+  border-color: rgba(128, 213, 238, 0.5);
+  color: var(--color-accent);
+}
+
+.cardContent h3 {
+  margin: 9px 0 4px;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.eventDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 12px;
+  color: var(--color-muted);
+  font-size: 0.79rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid rgba(158, 190, 218, 0.11);
+}
+
+.eventTime {
+  color: var(--color-subtle);
+  font-size: 0.7rem;
+}
+
+.eventTime span {
+  margin-right: 6px;
+  color: var(--color-accent);
+}
+
+.detailsLink {
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.detailsLink span {
+  margin-left: 3px;
+}
+
+.statePanel {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 32px 22px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 18px;
+  background: rgba(15, 29, 47, 0.48);
   text-align: center;
 }
 
-.errorMessage {
-  color: #ff6b6b;
-  overflow-wrap: anywhere;
+.statePanel strong {
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
+.statePanel > span:last-child {
+  max-width: 440px;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.loadingOrb,
+.stateIcon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(128, 213, 238, 0.26);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 1.3rem;
+}
+
+.errorPanel .stateIcon {
+  border-color: rgba(255, 154, 171, 0.34);
+  background: rgba(255, 154, 171, 0.1);
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.errorPanel strong {
+  color: var(--color-danger);
+}
+
+@media (max-width: 900px) {
+  .skyIllustration {
+    margin-right: 0;
+    transform: scale(0.85);
+    transform-origin: center right;
+  }
+
+  .eventsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pageIntro {
+    min-height: auto;
+    padding: 18px 0 32px;
+  }
+
+  .introCopy h1 {
+    font-size: clamp(2.5rem, 12vw, 3.6rem);
+  }
+
+  .skyIllustration {
+    display: none;
+  }
+
+  .eventsSection {
+    padding-top: 22px;
+  }
+
+  .eventCard {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 13px;
+    padding: 15px;
+  }
+
+  .dateTile {
+    width: 64px;
+    min-height: 88px;
+  }
+
+  .dateTile strong {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eventCard,
+  .cardArrow {
+    transition: none;
+  }
 }

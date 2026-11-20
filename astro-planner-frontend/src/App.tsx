@@ -12,41 +12,46 @@ import Register from './features/authentication/views/Register';
 
 function App() {
   return (
-    <div>
-      <header className="hero-header">
-        <div className="header-text">
-          <img src="/cat.avif" alt="AstroPlanner logo" className="corner-image" />
-          <h1>Upcoming Events</h1>
-          <p>What's happening in the sky, near you</p>
-        </div>
-        <Navbar />
-      </header>
+    <div className="appShell">
+      <Navbar />
 
-      <Routes>
-        <Route path={APP_CONFIG.ROUTES.HOME} element={<EventList />} />
-        <Route path={`${APP_CONFIG.ROUTES.EVENTS}/:id`} element={<EventDetail />} />
-        <Route path={APP_CONFIG.ROUTES.STARS} element={<StarCatalog />} />
-        <Route
-          path={APP_CONFIG.ROUTES.PROFILE}
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
-        <Route path={APP_CONFIG.ROUTES.LOGIN} element={<Login />} />
-        <Route path={APP_CONFIG.ROUTES.REGISTER} element={<Register />} />
-        <Route
-          path="*"
-          element={
-            <div className="page-placeholder">
-              <h2>Page not found</h2>
-              <p>This page doesn't exist or may have moved.</p>
-              <Link to={APP_CONFIG.ROUTES.HOME}>Back to upcoming events</Link>
-            </div>
-          }
-        />
-      </Routes>
+      <main className="appMain">
+        <Routes>
+          <Route path={APP_CONFIG.ROUTES.HOME} element={<EventList />} />
+          <Route path={`${APP_CONFIG.ROUTES.EVENTS}/:id`} element={<EventDetail />} />
+          <Route path={APP_CONFIG.ROUTES.STARS} element={<StarCatalog />} />
+          <Route
+            path={APP_CONFIG.ROUTES.PROFILE}
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+          <Route path={APP_CONFIG.ROUTES.LOGIN} element={<Login />} />
+          <Route path={APP_CONFIG.ROUTES.REGISTER} element={<Register />} />
+          <Route
+            path="*"
+            element={
+              <section className="notFoundPage">
+                <span className="notFoundCode">404 / OFF COURSE</span>
+                <h1>This page is out of orbit.</h1>
+                <p>The address may be incorrect, or the page may have moved.</p>
+                <Link className="notFoundLink" to={APP_CONFIG.ROUTES.HOME}>
+                  Return to the event calendar <span aria-hidden="true">→</span>
+                </Link>
+              </section>
+            }
+          />
+        </Routes>
+      </main>
+
+      <footer className="siteFooter">
+        <span className="footerMark" aria-hidden="true">✦</span>
+        <span>ASTROPLANNER</span>
+        <span aria-hidden="true">·</span>
+        <span>Keep looking up.</span>
+      </footer>
     </div>
   );
 }

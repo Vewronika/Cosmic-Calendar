@@ -1,84 +1,393 @@
-.cardContainer {
-  background-color: #4a0e80;
-  border: 1px solid #590362;
-  border-radius: 12px;
-  padding: 2.5rem;
-  max-width: 450px;
-  margin: 3rem auto;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  color: #e5a3ed;
+.authPage {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 30px;
 }
 
-.title {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  color: #ffffff;
+.authCard {
+  display: grid;
+  width: min(100%, 980px);
+  min-height: 610px;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 25px;
+  background: rgba(13, 26, 43, 0.94);
+  box-shadow: var(--shadow-card);
+}
+
+.authVisual {
+  position: relative;
+  display: flex;
+  min-height: 610px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 34px 38px;
+  background:
+    radial-gradient(circle at 75% 35%, rgba(128, 213, 238, 0.16), transparent 16rem),
+    linear-gradient(155deg, #19354c 0%, #14253d 48%, #111a31 100%);
+}
+
+.authVisual::before,
+.authVisual::after {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(174, 218, 237, 0.09);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.authVisual::before {
+  top: 105px;
+  right: -235px;
+}
+
+.authVisual::after {
+  top: 142px;
+  right: -198px;
+  width: 345px;
+  height: 345px;
+  border-color: rgba(182, 168, 238, 0.12);
+}
+
+.authBrand {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.authBrand > span:last-child > span {
+  color: var(--color-accent);
+  font-weight: 550;
+}
+
+.brandMark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(128, 213, 238, 0.32);
+  border-radius: 11px;
+  background: rgba(128, 213, 238, 0.1);
+  color: var(--color-accent);
+  font-size: 1.1rem;
+}
+
+.visualArt {
+  position: absolute;
+  top: 120px;
+  right: 12px;
+  width: 300px;
+  height: 260px;
+  opacity: 0.84;
+}
+
+.artOrbitOne,
+.artOrbitTwo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(165, 225, 241, 0.26);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.artOrbitOne {
+  width: 255px;
+  height: 122px;
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+
+.artOrbitTwo {
+  width: 210px;
+  height: 210px;
+  border-color: rgba(198, 187, 245, 0.23);
+  transform: translate(-50%, -50%) rotate(42deg) scaleY(0.65);
+}
+
+.artPlanet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92px;
+  height: 92px;
+  border: 1px solid rgba(202, 240, 249, 0.42);
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 29%, #b8e4ed 0%, #5789a0 18%, #31566e 47%, #152c46 80%);
+  box-shadow: 0 0 50px rgba(128, 213, 238, 0.22), inset -13px -10px 19px rgba(5, 12, 24, 0.45);
+  transform: translate(-50%, -50%);
+}
+
+.artStar {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  color: #e2e4ff;
+  font-size: 1.2rem;
+  text-shadow: 0 0 17px rgba(213, 207, 255, 0.9);
+}
+
+.artTinyStar {
+  position: absolute;
+  bottom: 20px;
+  left: 29px;
+  color: var(--color-accent);
+  font-size: 2rem;
+}
+
+.visualCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 370px;
+  margin-top: auto;
+  padding-top: 250px;
+}
+
+.visualEyebrow {
+  color: #a9dce9;
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+}
+
+.visualCopy h1 {
+  margin: 13px 0 12px;
+  color: #f0f7fc;
+  font-size: clamp(2.15rem, 4vw, 3.15rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+
+.visualCopy h1 em {
+  color: #91ddef;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.visualCopy p {
+  max-width: 310px;
+  margin: 0;
+  color: #a7bacb;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.formPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 62px clamp(32px, 5vw, 64px);
+}
+
+.formHeading {
+  margin-bottom: 30px;
+}
+
+.formEyebrow {
+  color: var(--color-accent);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+}
+
+.formHeading h2 {
+  margin: 8px 0 5px;
+  font-size: clamp(1.9rem, 4vw, 2.45rem);
+  font-weight: 650;
+  letter-spacing: -0.06em;
+}
+
+.formHeading p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
 }
 
 .inputGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1.2rem;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.inputGroup label {
+  color: #dce7f1;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .inputField {
-  padding: 0.7rem;
-  border-radius: 6px;
-  border: 1px solid #590362;
-  background-color: #250230;
-  color: #ffffff;
-  font-size: 1rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(158, 190, 218, 0.2);
+  border-radius: var(--radius-control);
+  background: #0a1626;
+  color: var(--color-text);
+  font-size: 0.88rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
 }
 
-.inputField:focus-visible {
-  outline: 2px solid #e5a3ed;
-  outline-offset: 2px;
+.inputField::placeholder {
+  color: #61758b;
+}
+
+.inputField:hover {
+  border-color: rgba(158, 190, 218, 0.36);
+}
+
+.inputField:focus {
+  border-color: var(--color-accent);
+  outline: none;
+  background: #0c1b2c;
+  box-shadow: 0 0 0 3px rgba(128, 213, 238, 0.1);
 }
 
 .submitButton {
+  display: flex;
   width: 100%;
-  padding: 0.8rem;
-  background-color: #590362;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: bold;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 0 17px;
+  border: 1px solid rgba(170, 239, 251, 0.48);
+  border-radius: var(--radius-control);
+  background: linear-gradient(105deg, #8bdced, #72c6e0);
+  color: #071724;
+  font-size: 0.84rem;
+  font-weight: 750;
   cursor: pointer;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 7px 22px rgba(77, 184, 220, 0.13);
+  transition: transform 160ms ease, filter 160ms ease, opacity 160ms ease;
 }
 
 .submitButton:hover:not(:disabled) {
-  background-color: #7d0a8a;
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.submitButton > span:last-child {
+  font-size: 1.1rem;
 }
 
 .submitButton:disabled {
-  opacity: 0.65;
+  opacity: 0.58;
   cursor: not-allowed;
 }
 
-.submitButton:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
-
 .errorMessage {
-  color: #ffb3b3;
-  margin-bottom: 1rem;
+  margin: -12px 0 20px;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 154, 171, 0.26);
+  border-radius: 10px;
+  background: rgba(255, 154, 171, 0.07);
+  color: var(--color-danger);
+  font-size: 0.8rem;
   overflow-wrap: anywhere;
 }
 
 .authSwitchText {
-  margin-top: 1rem;
+  margin: 25px 0 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
   text-align: center;
 }
 
 .authSwitchText a {
-  color: #e5a3ed;
-  margin-left: 0.2rem;
+  color: var(--color-accent);
+  font-weight: 650;
+  text-decoration: none;
 }
 
 .authSwitchText a:hover {
-  color: #ffffff;
+  color: #b6edfa;
+  text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+  .authCard {
+    width: min(100%, 570px);
+    grid-template-columns: 1fr;
+  }
+
+  .authVisual {
+    min-height: 310px;
+    padding: 25px 30px;
+  }
+
+  .visualArt {
+    top: 30px;
+    right: -8px;
+    transform: scale(0.72);
+    transform-origin: top right;
+  }
+
+  .visualCopy {
+    max-width: 320px;
+    padding-top: 130px;
+  }
+
+  .visualCopy h1 {
+    max-width: 300px;
+    font-size: 2.2rem;
+  }
+
+  .formPanel {
+    padding: 38px 36px 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .authPage {
+    padding-top: 0;
+  }
+
+  .authCard {
+    border-radius: 19px;
+  }
+
+  .authVisual {
+    min-height: 275px;
+    padding: 21px;
+  }
+
+  .visualArt {
+    top: 24px;
+    right: -62px;
+    opacity: 0.58;
+    transform: scale(0.62);
+  }
+
+  .visualCopy {
+    padding-top: 105px;
+  }
+
+  .visualCopy h1 {
+    font-size: 2rem;
+  }
+
+  .formPanel {
+    padding: 31px 22px 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inputField,
+  .submitButton {
+    transition: none;
+  }
 }

@@ -1,16 +1,16 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '@/features/authentication/context/AuthContext';
 import { APP_CONFIG } from '@/services/config';
 import styles from './Navbar.module.css';
 
-function Navbar() {
+function NavigationBar() {
   const { user, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const toggleMenu = () => setIsMenuOpen((isOpen) => !isOpen);
   const closeMenu = () => setIsMenuOpen(false);
+  const toggleMenu = () => setIsMenuOpen((isOpen) => !isOpen);
 
   const logoutClick = () => {
     closeMenu();
@@ -24,61 +24,75 @@ function Navbar() {
     }
   };
 
+  const getLinkClassName = ({ isActive }: { isActive: boolean }) =>
+    `${styles.navLink}${isActive ? ` ${styles.activeNavLink}` : ''}`;
+
   return (
     <nav className={styles.navbarContainer} aria-label="Main navigation">
-      <Link to={APP_CONFIG.ROUTES.HOME} className={styles.brandLogo} onClick={closeMenu}>
-        AstroPlanner
-      </Link>
+      <div className={styles.navInner}>
+        <Link to={APP_CONFIG.ROUTES.HOME} className={styles.brandLogo} onClick={closeMenu}>
+          <span className={styles.brandMark} aria-hidden="true">✦</span>
+          <span className={styles.brandName}>Astro<span>Planner</span></span>
+        </Link>
 
-      <div className={styles.menuWrapper}>
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className={styles.menuTriggerBtn}
-          onClick={toggleMenu}
-          aria-expanded={isMenuOpen}
-          aria-controls="astroplanner-navigation-menu"
-          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          <span className={styles.triggerContent}>
-            {user ? user.name : 'Menu'}
-            <span className={styles.hamburgerIcon} aria-hidden="true" />
-          </span>
-        </button>
+        <div className={styles.primaryLinks}>
+          <NavLink to={APP_CONFIG.ROUTES.HOME} end className={getLinkClassName}>
+            Events
+          </NavLink>
+          <NavLink to={APP_CONFIG.ROUTES.STARS} className={getLinkClassName}>
+            Star catalog
+          </NavLink>
+        </div>
 
-        {isMenuOpen && (
-          <div
-            id="astroplanner-navigation-menu"
-            className={styles.dropdownMenuCard}
-            onKeyDown={handleMenuKeyDown}
+        <div className={styles.menuWrapper}>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className={styles.menuTriggerBtn}
+            onClick={toggleMenu}
+            aria-expanded={isMenuOpen}
+            aria-controls="astroplanner-navigation-menu"
+            aria-label={isMenuOpen ? 'Close account menu' : 'Open account menu'}
           >
-            <Link to={APP_CONFIG.ROUTES.HOME} onClick={closeMenu}>Feed</Link>
-            <Link to={APP_CONFIG.ROUTES.STARS} onClick={closeMenu}>Star Catalog</Link>
+            <span className={styles.accountAvatar} aria-hidden="true">
+              {user ? user.name.slice(0, 1).toUpperCase() : '✧'}
+            </span>
+            <span className={styles.accountLabel}>{user ? user.name : 'Account'}</span>
+            <span className={`${styles.chevron}${isMenuOpen ? ` ${styles.chevronOpen}` : ''}`} aria-hidden="true" />
+          </button>
 
-            {user ? (
-              <>
-                <Link to={APP_CONFIG.ROUTES.PROFILE} onClick={closeMenu}>My Profile</Link>
-                <hr className={styles.menuDivider} />
-                <button
-                  type="button"
-                  onClick={logoutClick}
-                  className={styles.dropdownLogoutBtn}
-                >
-                  Log Out
-                </button>
-              </>
-            ) : (
-              <>
-                <hr className={styles.menuDivider} />
-                <Link to={APP_CONFIG.ROUTES.LOGIN} onClick={closeMenu}>Sign In</Link>
-                <Link to={APP_CONFIG.ROUTES.REGISTER} onClick={closeMenu}>Create Account</Link>
-              </>
-            )}
-          </div>
-        )}
+          {isMenuOpen && (
+            <div
+              id="astroplanner-navigation-menu"
+              className={styles.dropdownMenuCard}
+              onKeyDown={handleMenuKeyDown}
+            >
+              <div className={styles.mobileMenuLinks}>
+                <NavLink to={APP_CONFIG.ROUTES.HOME} end onClick={closeMenu}>Events</NavLink>
+                <NavLink to={APP_CONFIG.ROUTES.STARS} onClick={closeMenu}>Star catalog</NavLink>
+              </div>
+
+              {user ? (
+                <>
+                  <div className={styles.menuEyebrow}>YOUR ACCOUNT</div>
+                  <Link to={APP_CONFIG.ROUTES.PROFILE} onClick={closeMenu}>My profile</Link>
+                  <button type="button" onClick={logoutClick} className={styles.dropdownLogoutBtn}>
+                    Sign out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className={styles.menuEyebrow}>WELCOME</div>
+                  <Link to={APP_CONFIG.ROUTES.LOGIN} onClick={closeMenu}>Sign in</Link>
+                  <Link to={APP_CONFIG.ROUTES.REGISTER} onClick={closeMenu}>Create an account</Link>
+                </>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </nav>
   );
 }
 
-export default Navbar;
+export default NavigationBar;
