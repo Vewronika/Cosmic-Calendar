@@ -54,3 +54,9 @@
   color: #ebb6f1;
   line-height: 1.6;
 }
+
+.errorMessage {
+  color: #ffb3b3;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}

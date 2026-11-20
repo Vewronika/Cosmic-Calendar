@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 import { APP_CONFIG } from './services/config';
 import './App.css';
 import Navbar from './components/NavigationBar';
@@ -15,7 +15,7 @@ function App() {
     <div>
       <header className="hero-header">
         <div className="header-text">
-          <img src="/cat.avif" alt="logo" className="corner-image" />
+          <img src="/cat.avif" alt="AstroPlanner logo" className="corner-image" />
           <h1>Upcoming Events</h1>
           <p>What's happening in the sky, near you</p>
         </div>
@@ -24,18 +24,28 @@ function App() {
 
       <Routes>
         <Route path={APP_CONFIG.ROUTES.HOME} element={<EventList />} />
-        <Route path={`${APP_CONFIG.ROUTES.EVENTS}/:id`}  element={<EventDetail />} />
+        <Route path={`${APP_CONFIG.ROUTES.EVENTS}/:id`} element={<EventDetail />} />
         <Route path={APP_CONFIG.ROUTES.STARS} element={<StarCatalog />} />
-        <Route 
+        <Route
           path={APP_CONFIG.ROUTES.PROFILE}
           element={
             <ProtectedRoute>
               <Profile />
             </ProtectedRoute>
-          } 
-        />      
+          }
+        />
         <Route path={APP_CONFIG.ROUTES.LOGIN} element={<Login />} />
         <Route path={APP_CONFIG.ROUTES.REGISTER} element={<Register />} />
+        <Route
+          path="*"
+          element={
+            <div className="page-placeholder">
+              <h2>Page not found</h2>
+              <p>This page doesn't exist or may have moved.</p>
+              <Link to={APP_CONFIG.ROUTES.HOME}>Back to upcoming events</Link>
+            </div>
+          }
+        />
       </Routes>
     </div>
   );

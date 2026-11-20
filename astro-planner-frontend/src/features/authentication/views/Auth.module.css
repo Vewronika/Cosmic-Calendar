@@ -31,9 +31,9 @@
   font-size: 1rem;
 }
 
-.inputField:focus {
-  outline: none;
-  border-color: #e5a3ed;
+.inputField:focus-visible {
+  outline: 2px solid #e5a3ed;
+  outline-offset: 2px;
 }
 
 .submitButton {
@@ -46,9 +46,39 @@
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
-.submitBtn:hover {
+.submitButton:hover:not(:disabled) {
   background-color: #7d0a8a;
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.errorMessage {
+  color: #ffb3b3;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.authSwitchText {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.authSwitchText a {
+  color: #e5a3ed;
+  margin-left: 0.2rem;
+}
+
+.authSwitchText a:hover {
+  color: #ffffff;
 }

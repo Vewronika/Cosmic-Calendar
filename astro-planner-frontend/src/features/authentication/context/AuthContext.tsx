@@ -14,18 +14,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true); 
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+useEffect(() => {
+  try {
     const savedToken = localStorage.getItem('token');
     const savedUser = localStorage.getItem('user');
 
-    if (savedToken && savedUser) {
-      setToken(savedToken);
-      setUser(JSON.parse(savedUser));
+    if (!savedToken || !savedUser) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      return;
     }
+
+    const parsedUser: User = JSON.parse(savedUser);
+
+    setToken(savedToken);
+    setUser(parsedUser);
+  } catch {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setToken(null);
+    setUser(null);
+  } finally {
     setLoading(false);
-  }, []);
+  }
+}, []);
 
 
   const login = (userData: User, accessToken: string) => {

@@ -3,15 +3,17 @@ import { APP_CONFIG } from '@/services/config';
 import type { Event } from '@/types/events';
 
 export const eventService = {
-  async getAllEvents(): Promise<Event[]> {
+  async getAllEvents(signal?: AbortSignal): Promise<Event[]> {
     return apiFetch<Event[]>(APP_CONFIG.API.ENDPOINTS.EVENTS, {
-      method: 'GET'
+      method: 'GET',
+      signal,
     });
   },
 
-    async getEventById(id: string): Promise<Event> {
+  async getEventById(id: string, signal?: AbortSignal): Promise<Event> {
     return apiFetch<Event>(`${APP_CONFIG.API.ENDPOINTS.EVENTS}/${id}`, {
-      method: 'GET'
+      method: 'GET',
+      signal,
     });
-  }
+  },
 };

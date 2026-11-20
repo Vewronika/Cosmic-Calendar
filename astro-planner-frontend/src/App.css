@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -6,16 +5,16 @@
 }
 
 body {
-  font-family: 'Arial', sans-serif;
-  background-color :#35065e;
+  font-family: Arial, sans-serif;
+  background-color: #35065e;
   color: #e5a3ed;
   line-height: 1.5;
 }
 
-
 header.hero-header {
-  height: 40vh;
   width: 100%;
+  height: 40vh;
+  margin-top: 60px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -46,32 +45,7 @@ header.hero-header {
   z-index: 10;
 }
 
-.navbar {
-  display: flex;
-  gap: 2rem;
-  margin-top: 1rem;
-}
-
-.navbar a {
-  color: #7a1b26;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1rem;
-}
-
-.navbar a:hover {
-  text-decoration: underline;
-}
-
 .page-placeholder {
   padding: 2rem;
   text-align: center;
-}
-
-.dropdown-logout-btn:hover {
-  background-color: rgba(255, 107, 107, 0.1);
-}
-
-header.hero-header {
-  margin-top: 60px;
 }
