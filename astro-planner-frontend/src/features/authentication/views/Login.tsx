@@ -1,14 +1,38 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import type { LoginRequest } from '@/types/auth';
 import { APP_CONFIG } from '@/services/config';
 import styles from './Auth.module.css';
 import { authService } from '../services/authService';
 
+interface LoginLocationState {
+  from?: {
+    pathname?: unknown;
+    search?: unknown;
+    hash?: unknown;
+  };
+}
+
 function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnLocation = (location.state as LoginLocationState | null)?.from;
+  const returnPath = returnLocation?.pathname;
+  const hasSafeReturnPath =
+    returnLocation !== undefined &&
+    typeof returnPath === 'string' &&
+    returnPath.startsWith('/') &&
+    !returnPath.startsWith('//');
+  const destination =
+    hasSafeReturnPath
+      ? {
+          pathname: returnPath,
+          search: typeof returnLocation.search === 'string' ? returnLocation.search : '',
+          hash: typeof returnLocation.hash === 'string' ? returnLocation.hash : '',
+        }
+      : APP_CONFIG.ROUTES.HOME;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -28,7 +52,7 @@ function Login() {
     try {
       const data = await authService.login(loginData);
       login(data.user, data.accessToken);
-      navigate(APP_CONFIG.ROUTES.HOME);
+      navigate(destination, { replace: true });
     } catch (err: unknown) {
       setError(
         err instanceof Error
