@@ -38,7 +38,11 @@ namespace AstroPlanner.Api.Extensions
 
                 return null;
             }
-            catch
+            catch (SecurityTokenException)
+            {
+                return null;
+            }
+            catch (ArgumentException)
             {
                 return null;
             }

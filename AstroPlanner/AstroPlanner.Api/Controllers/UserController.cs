@@ -18,12 +18,20 @@ namespace AstroPlanner.Api.Controllers
     [Authorize]
     public class UserController(IUserService userService, IConfiguration configuration) : ControllerBase
     {
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetUserById(ulong id)
+        [HttpGet("me")]
+        public async Task<IActionResult> GetCurrentUser()
         {
-            UserDTO userById = await userService.GetUserByIdAsync(id);
+            var userIdValue =
+                User.FindFirst("nameid")?.Value ??
+                User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            return Ok(userById);
+            if (!ulong.TryParse(userIdValue, out var userId))
+            {
+                return Unauthorized();
+            }
+
+            var user = await userService.GetUserByIdAsync(userId);
+            return Ok(user);
         }
 
     }

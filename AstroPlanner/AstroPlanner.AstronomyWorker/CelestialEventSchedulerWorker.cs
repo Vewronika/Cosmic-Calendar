@@ -84,6 +84,11 @@ namespace AstroPlanner.AstronomyWorker
                 }
 
             }
+
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
             catch (Exception ex)
             {
                 _logger.LogError(ex, $"An error occurred during execution: {ex.Message}");

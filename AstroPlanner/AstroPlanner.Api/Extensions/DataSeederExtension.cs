@@ -10,16 +10,27 @@ namespace AstroPlanner.Api.Extensions
             using (var scope = app.Services.CreateScope())
             {
                 var services = scope.ServiceProvider;
+                var logger = services.GetRequiredService<ILogger<Program>>();
+                var context = services.GetRequiredService<AstroPlannerDbContext>();
+
                 try
                 {
-                    var context = services.GetRequiredService<AstroPlannerDbContext>();
                     await context.Database.MigrateAsync();
+                }
+                catch (Exception ex)
+                {
+                    logger.LogCritical(ex, "Database migration failed; the API cannot start.");
+                    throw;
+                }
+
+                try
+                {
                     await DataSeeder.SeedSpaceObjectsAsync(context);
                 }
                 catch (Exception ex)
                 {
-                    var logger = services.GetRequiredService<ILogger<Program>>();
-                    logger.LogError(ex, "An error occurred while seeding SpaceObject initial data.");
+                    logger.LogCritical(ex, "Required space-object seeding failed; the API cannot start.");
+                    throw;
                 }
             }
         }

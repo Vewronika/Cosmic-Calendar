@@ -2,12 +2,14 @@
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Api.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using AstroPlanner.Infrastructure.Configurations.Settings;
+using Microsoft.Extensions.Options;
 
 namespace AstroPlanner.Api.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(IUserService userService, IConfiguration configuration) : ControllerBase
+public class AuthController(IUserService userService, IOptions<JwtSettings> jwtOptions) : ControllerBase
 {
     [HttpPost("register")]
     public async Task<IActionResult> RegisterUser([FromBody] RegisterUserRequestDTO request)
@@ -22,7 +24,7 @@ public class AuthController(IUserService userService, IConfiguration configurati
     {
         var (response, refreshToken) = await userService.LoginUserAsync(request);
 
-        Response.Cookies.AppendRefreshTokenCookie(refreshToken, configuration);
+        Response.Cookies.AppendRefreshTokenCookie(refreshToken, jwtOptions.Value);
 
         return Ok(response);
     }
@@ -44,7 +46,7 @@ public class AuthController(IUserService userService, IConfiguration configurati
             return Unauthorized("Invalid session payload.");
 
         var (response, newRefreshToken) = await userService.RefreshSessionAsync(oldRefreshToken, userId.Value);
-        Response.Cookies.AppendRefreshTokenCookie(newRefreshToken, configuration);
+        Response.Cookies.AppendRefreshTokenCookie(newRefreshToken, jwtOptions.Value);
 
         return Ok(response);
     }
