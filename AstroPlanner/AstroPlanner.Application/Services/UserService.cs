@@ -1,13 +1,14 @@
 ﻿using AstroPlanner.Application.DTOs;
 using AstroPlanner.Application.DTOs.Requests;
 using AstroPlanner.Application.DTOs.Responses;
+using AstroPlanner.Application.Configurations.Settings;
 using AstroPlanner.Application.Exceptions;
 using AstroPlanner.Application.Interfaces.Repositories;
 using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Mappings;
 using AstroPlanner.Domain;
-using System.Security.Cryptography;
+using Microsoft.Extensions.Options;
 
 namespace AstroPlanner.Application.Services
 {
@@ -17,18 +18,21 @@ namespace AstroPlanner.Application.Services
         private readonly IPasswordHasher _passwordHasher;
         private readonly ITokenService _tokenService;
         private readonly ITokenRepository _tokenRepository;
+        private readonly JwtSettings _jwtSettings;
 
         public UserService(
             IUserRepository userRepository,
             IPasswordHasher passwordHasher,
             ITokenService tokenService,
-            ITokenRepository tokenRepository
+            ITokenRepository tokenRepository,
+            IOptions<JwtSettings> jwtOptions
             )
         {
             _userRepository = userRepository;
             _passwordHasher = passwordHasher;
             _tokenService = tokenService;
             _tokenRepository = tokenRepository;
+            _jwtSettings = jwtOptions.Value;
         }
 
         public async Task<UserDTO> GetUserByIdAsync(ulong id)
@@ -84,7 +88,7 @@ namespace AstroPlanner.Application.Services
             {
                 UserId = user.UserId,
                 Token = refreshTokenString,
-                ExpiresAt = DateTime.UtcNow.AddDays(1),
+                ExpiresAt = DateTime.UtcNow.AddDays(_jwtSettings.RefreshTokenExpirationDays),
                 IsRevoked = false
             };
 
@@ -139,7 +143,7 @@ namespace AstroPlanner.Application.Services
             {
                 UserId = userId,
                 Token = newRfreshTokenString,
-                ExpiresAt = DateTime.UtcNow.AddDays(1),
+                ExpiresAt = DateTime.UtcNow.AddDays(_jwtSettings.RefreshTokenExpirationDays),
                 IsRevoked = false,
                 ReplacedByToken = null
             };

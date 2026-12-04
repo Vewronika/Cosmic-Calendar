@@ -3,11 +3,8 @@ using AstroPlanner.Api.Configurations;
 using AstroPlanner.Api.Extensions;
 using AstroPlanner.Application;
 using AstroPlanner.Infrastructure;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddControllers();
 
 builder.Services.AddOpenApi();
 

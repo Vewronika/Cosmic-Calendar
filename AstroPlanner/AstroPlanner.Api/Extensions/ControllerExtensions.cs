@@ -4,23 +4,24 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
+using AstroPlanner.Application.Configurations.Settings;
+
 namespace AstroPlanner.Api.Extensions
 {
     public static class ControllerExtensions
     {
-        public static ulong? GetUserIdFromExpiredToken(this ControllerBase controller, string accessToken, IConfiguration configuration)
+        public static ulong? GetUserIdFromExpiredToken(this ControllerBase controller, string accessToken, JwtSettings jwtSettings)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
-
-            var secretKey = configuration["Jwt:SecretKey"]
-                ?? throw new InvalidOperationException("JWT Key not configured.");
 
             var validationParameters = new TokenValidationParameters
             {
                 ValidateIssuerSigningKey = true,
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey)),
-                ValidateIssuer = false,
-                ValidateAudience = false,
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
+                ValidateIssuer = true,
+                ValidIssuer = jwtSettings.Issuer,
+                ValidateAudience = true,
+                ValidAudience = jwtSettings.Audience,
                 ValidateLifetime = false
             };
 

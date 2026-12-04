@@ -1,4 +1,4 @@
-﻿using AstroPlanner.Infrastructure.Configurations.Settings;
+﻿using AstroPlanner.Application.Configurations.Settings;
 
 namespace AstroPlanner.Api.Extensions
 {

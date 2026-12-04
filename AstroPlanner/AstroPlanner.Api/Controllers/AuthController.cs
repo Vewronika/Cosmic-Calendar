@@ -2,7 +2,7 @@
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Api.Extensions;
 using Microsoft.AspNetCore.Mvc;
-using AstroPlanner.Infrastructure.Configurations.Settings;
+using AstroPlanner.Application.Configurations.Settings;
 using Microsoft.Extensions.Options;
 
 namespace AstroPlanner.Api.Controllers;
@@ -41,7 +41,7 @@ public class AuthController(IUserService userService, IOptions<JwtSettings> jwtO
         if (!Request.Cookies.TryGetValue("refreshToken", out var oldRefreshToken))
             return Unauthorized("Missing refresh token cookie.");
 
-        var userId = this.GetUserIdFromExpiredToken(expiredAccessToken, configuration);
+        var userId = this.GetUserIdFromExpiredToken(expiredAccessToken, jwtOptions.Value);
         if (userId == null)
             return Unauthorized("Invalid session payload.");
 

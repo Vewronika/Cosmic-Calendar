@@ -15,8 +15,10 @@ namespace AstroPlanner.AstronomyWorker
             public IServiceCollection AddWorkerStrategies(IConfiguration configuration)
             {
                 services.AddScoped<IEventsCalculator, MoonEventService>();
-                services.Configure<WorkerSettings>(
-                    configuration.GetSection(WorkerSettings.SectionName));
+                services.AddOptions<WorkerSettings>()
+                    .Bind(configuration.GetSection(WorkerSettings.SectionName))
+                    .ValidateDataAnnotations()
+                    .ValidateOnStart();
 
 
                 return services;

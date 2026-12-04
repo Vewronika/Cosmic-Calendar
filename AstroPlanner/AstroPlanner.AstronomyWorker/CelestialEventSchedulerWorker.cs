@@ -2,9 +2,7 @@
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.AstronomyWorker.Configurations;
 using AstroPlanner.Domain;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
-using System.ComponentModel.DataAnnotations;
 
 namespace AstroPlanner.AstronomyWorker
 {
@@ -28,7 +26,9 @@ namespace AstroPlanner.AstronomyWorker
         {
             TimeSpan delayInterval = TimeSpan.FromDays(_settings.ExecutionDelay);
 
-            _logger.LogInformation($"Celestial background worker started with a cycle rate of {delayInterval.TotalDays} days.");
+            _logger.LogInformation(
+                "Celestial background worker started with a cycle rate of {CycleRateDays} days.",
+                delayInterval.TotalDays);
 
             await ProcessCosmicEventsAsync(cancellationToken);
 
@@ -91,7 +91,7 @@ namespace AstroPlanner.AstronomyWorker
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, $"An error occurred during execution: {ex.Message}");
+                _logger.LogError(ex, "An error occurred during event generation.");
             }
         }
     }

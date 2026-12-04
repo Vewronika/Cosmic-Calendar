@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace AstroPlanner.Infrastructure.Configurations.Settings
+namespace AstroPlanner.Application.Configurations.Settings
 {
     public class JwtSettings
     {
