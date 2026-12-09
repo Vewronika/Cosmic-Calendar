@@ -11,5 +11,8 @@ namespace AstroPlanner.Application.Interfaces.Repositories
         Task<IReadOnlyList<Event>> GetUpcomingEventsAsync();
 
         Task<Event?> GetEventByIdAsync(ulong eventId);
+        Task AddEventAsync(Event e);
+        Task<DateTime?> GetLatestEventStartTimeAsync(EventTypes type);
+        Task SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }
