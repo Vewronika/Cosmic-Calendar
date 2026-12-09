@@ -27,7 +27,7 @@ namespace AstroPlanner.Infrastructure
                 services.AddDbContext<AstroPlannerDbContext>((serviceProvider, options) =>
                 {
                     var dbSettings = serviceProvider.GetRequiredService<IOptions<ConnectionStrings>>().Value;
-                    options.UseSqlServer(dbSettings.AstroPlannerDb);
+                    options.UseSqlServer(dbSettings.AstroPlannerDb, sql => sql.EnableRetryOnFailure());
                 });
 
 

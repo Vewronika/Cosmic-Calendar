@@ -44,7 +44,12 @@ namespace AstroPlanner.Infrastructure
                 }
                 else
                 {
-                    context.Entry(existingObj).CurrentValues.SetValues(spaceObject);
+                    existingObj.SpaceObjectName = spaceObject.SpaceObjectName;
+                    existingObj.Magnitude = spaceObject.Magnitude;
+                    existingObj.Diameter = spaceObject.Diameter;
+                    existingObj.Mass = spaceObject.Mass;
+                    existingObj.RightAscension = spaceObject.RightAscension;
+                    existingObj.Declination = spaceObject.Declination;
                 }
             }
 
