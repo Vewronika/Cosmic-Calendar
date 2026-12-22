@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 4a57c58c-d8ee-43bd-8e37-4a2ca34c71a1
+
+localResources:
+  specs:
+    - ../AstroPlanner/AstroPlanner.Api/obj/Debug/net10.0/EndpointInfo/AstroPlanner.Api.json
