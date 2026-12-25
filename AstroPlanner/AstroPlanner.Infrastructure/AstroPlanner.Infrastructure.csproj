@@ -7,18 +7,25 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AstroPlanner.Application\AstroPlanner.Application.csproj" />
-    <ProjectReference Include="..\AstroPlanner.Domain\AstroPlanner.Domain.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="CosineKitty.AstronomyEngine" Version="2.1.19" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.11" />
 	<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.11">
 	 <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	 <PrivateAssets>all</PrivateAssets>
 	</PackageReference>
+	<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" />
+	<PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="11.0.0" />
 	<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.22.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Services\AstronomyServices\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AstroPlanner.Application\AstroPlanner.Application.csproj" />
+    <ProjectReference Include="..\AstroPlanner.Domain\AstroPlanner.Domain.csproj" />
   </ItemGroup>
 
 </Project>

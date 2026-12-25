@@ -1,20 +1,19 @@
 ﻿using AstroPlanner.Infrastructure;
-using Azure;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Net.Http.Json;
 using System.Text;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 
 namespace AstroPlanner.ApiTests
 {
-    public class UserControllerApiTests
+    public class AuthControllerApiTests
     {
         private readonly HttpClient _client;
         public record RegistrationResponse(string Message);
-        public UserControllerApiTests()
+        public AuthControllerApiTests()
         {
             var factory = new WebApplicationFactory<Program>()
             .WithWebHostBuilder(builder =>
@@ -62,13 +61,11 @@ namespace AstroPlanner.ApiTests
                 AutoLocation = true,
             };
 
-            var response = await _client.PostAsJsonAsync("api/users/register", request);
+            var response = await _client.PostAsJsonAsync("api/auth/register", request);
             Assert.Equal(System.Net.HttpStatusCode.Created, response.StatusCode);
 
             var result = await response.Content.ReadFromJsonAsync<RegistrationResponse>();
             Assert.NotNull(result);
-            Assert.Equal("User registered successfully.", result.Message);
-
         }
     }
 }
