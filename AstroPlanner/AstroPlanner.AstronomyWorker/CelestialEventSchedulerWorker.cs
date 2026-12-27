@@ -54,7 +54,7 @@ namespace AstroPlanner.AstronomyWorker
                     foreach (var calculator in calculators)
                     {
                         DateTime? latestEventTime = await eventRepo.GetLatestEventStartTimeAsync(calculator.SupportedType);
-                        DateTime startTime = latestEventTime ?? DateTime.UtcNow;
+                        DateTime startTime = latestEventTime?.AddDays(1) ?? DateTime.UtcNow;
                         DateTime endTime = DateTime.UtcNow.AddMonths(_settings.ForecastWindowMonths);
 
                         if (startTime >= endTime)

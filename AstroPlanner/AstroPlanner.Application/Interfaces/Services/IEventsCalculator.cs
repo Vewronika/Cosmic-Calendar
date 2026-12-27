@@ -8,7 +8,7 @@ namespace AstroPlanner.Application.Interfaces.Services
 {
     public interface IEventsCalculator
     {
-        EventTypes SupportedType { get; }
+        EventTypes[] SupportedType { get; }
         Task<IEnumerable<Event>> CalculateEventsAsync(DateTime start, DateTime end, CancellationToken cancellationToken);
 
     }

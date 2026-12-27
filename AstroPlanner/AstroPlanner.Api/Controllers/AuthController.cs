@@ -50,4 +50,19 @@ public class AuthController(IUserService userService, IOptions<JwtSettings> jwtO
 
         return Ok(response);
     }
+
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        if (Request.Cookies.TryGetValue("refreshToken", out var refreshToken))
+            await userService.LogoutAsync(refreshToken);
+
+        Response.Cookies.Delete("refreshToken", new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.None,
+        });
+        return NoContent();
+    }
 }

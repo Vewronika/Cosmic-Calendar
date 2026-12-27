@@ -13,7 +13,7 @@ namespace AstroPlanner.Infrastructure.Services.AstronomyServices
     public class MoonEventService : IEventsCalculator
     {
         private ISpaceObjectRepository _spaceObjectRepository;
-        public EventTypes SupportedType => EventTypes.LunarPhase;
+        public EventTypes[] SupportedType => [EventTypes.NewMoon, EventTypes.LunarPhase, EventTypes.FullMoon];
         private readonly Dictionary<int, (string name, string description, EventTypes type)> _moonPhases
             = new Dictionary<int, (string, string, EventTypes)>
             {

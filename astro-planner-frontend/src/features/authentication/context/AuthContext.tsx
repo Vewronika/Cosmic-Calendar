@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import type { User } from '@/types/user';
+import { authService } from '../services/authService';
 
 interface AuthContextType {
   user: User | null;
@@ -50,11 +51,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(userData);
   };
 
-  const logout = () => {
+  const clearSession = () => {
     setUser(null);
     localStorage.removeItem('token');
     localStorage.removeItem('user');
   };
+
+  const logout = () => {
+    void authService.logout().catch(() => undefined);
+    clearSession();
+  };
+
+  useEffect(() => {
+    window.addEventListener('session-expired', clearSession);
+    return () => window.removeEventListener('session-expired', clearSession);
+  }, []);
 
   if (loading) {
     return <p>Loading application...</p>;

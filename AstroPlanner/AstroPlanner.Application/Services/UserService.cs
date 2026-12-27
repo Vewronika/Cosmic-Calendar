@@ -163,5 +163,14 @@ namespace AstroPlanner.Application.Services
             return (loginResponse, newRfreshTokenString);
         }
 
+        public async Task LogoutAsync(string refreshToken)
+        {
+            var token = await _tokenRepository.GetRefreshTokenAsync(refreshToken);
+            if (token == null) return;
+
+            token.IsRevoked = true;
+            await _userRepository.SaveChangesAsync();
+        }
+
     }
 }

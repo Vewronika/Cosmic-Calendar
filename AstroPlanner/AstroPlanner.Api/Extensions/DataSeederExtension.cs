@@ -15,7 +15,8 @@ namespace AstroPlanner.Api.Extensions
 
                 try
                 {
-                    await context.Database.MigrateAsync();
+                    if (context.Database.IsRelational())
+                        await context.Database.MigrateAsync();
                 }
                 catch (Exception ex)
                 {

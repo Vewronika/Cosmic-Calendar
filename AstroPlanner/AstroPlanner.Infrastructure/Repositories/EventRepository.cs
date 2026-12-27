@@ -21,10 +21,10 @@ namespace AstroPlanner.Infrastructure.Repositories
         public async Task AddEventAsync(Event e) 
             => await _context.Events.AddAsync(e);
 
-        public async Task<DateTime?> GetLatestEventStartTimeAsync(EventTypes type)
+        public async Task<DateTime?> GetLatestEventStartTimeAsync(params EventTypes[] types)
         {
             return await _context.Events
-                .Where(e => e.EventType == type)
+                .Where(e => types.Contains(e.EventType))
                 .MaxAsync(e => (DateTime?)e.StartTime);
         }
 

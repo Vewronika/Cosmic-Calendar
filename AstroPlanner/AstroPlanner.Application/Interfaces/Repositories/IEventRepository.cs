@@ -12,7 +12,7 @@ namespace AstroPlanner.Application.Interfaces.Repositories
 
         Task<Event?> GetEventByIdAsync(ulong eventId);
         Task AddEventAsync(Event e);
-        Task<DateTime?> GetLatestEventStartTimeAsync(EventTypes type);
+        Task<DateTime?> GetLatestEventStartTimeAsync(params EventTypes[] types);
         Task SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }
