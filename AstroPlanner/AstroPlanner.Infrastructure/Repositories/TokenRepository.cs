@@ -35,5 +35,7 @@ namespace AstroPlanner.Infrastructure.Repositories
         {
             _context.UserRefreshTokens.RemoveRange(tokens);
         }
+        public async Task<UserRefreshToken?> GetRefreshTokenAsync(string token) 
+            => await _context.UserRefreshTokens.FirstOrDefaultAsync(u => u.Token == token);
     }
 }

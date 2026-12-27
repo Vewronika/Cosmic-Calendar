@@ -10,7 +10,7 @@ namespace AstroPlanner.Api.Controllers
     public class EventController(IEventService eventService) : ControllerBase
     {
         [HttpGet]
-        public async Task<IActionResult> GetUpcomingEvents()
+        public async Task<ActionResult<IReadOnlyList<EventDTO>>> GetUpcomingEvents()
         {
             IReadOnlyList<EventDTO> events = await eventService.GetUpcomingEventsAsync();
 
@@ -18,7 +18,7 @@ namespace AstroPlanner.Api.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetEventById(ulong id)
+        public async Task<ActionResult<EventDTO>> GetEventById(ulong id)
         {
             EventDTO eventById = await eventService.GetEventByIdAsync(id);
 

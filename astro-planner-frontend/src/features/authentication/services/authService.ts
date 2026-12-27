@@ -16,5 +16,10 @@ export const authService = {
       method: 'POST',
       body: profileData,
     });
-  }
+  },
+
+  async logout(): Promise<void> {
+    return apiFetch<void>(APP_CONFIG.API.ENDPOINTS.AUTH.LOGOUT, {method: 'POST'});
+  },
+
 };

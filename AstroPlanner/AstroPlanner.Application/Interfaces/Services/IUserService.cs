@@ -13,6 +13,7 @@ namespace AstroPlanner.Application.Interfaces.Services
         Task RegisterUserAsync(RegisterUserRequestDTO request);
         Task<(LoginResponseDTO responce, string refreshToken)> LoginUserAsync(LoginRequestDTO request);
         Task<(LoginResponseDTO responce, string refreshToken)> RefreshSessionAsync(string token, ulong userID);
+        Task LogoutAsync(string refreshToken);
 
     }
 }

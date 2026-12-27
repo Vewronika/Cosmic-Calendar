@@ -6,6 +6,7 @@ export const APP_CONFIG = {
         LOGIN: '/auth/login',
         REGISTER: '/auth/register',
         REFRESH: '/auth/refresh',
+        LOGOUT: '/auth/logout',
       },
       EVENTS: '/events',
       STARS: '/stars',

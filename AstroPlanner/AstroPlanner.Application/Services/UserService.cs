@@ -1,12 +1,14 @@
 ﻿using AstroPlanner.Application.DTOs;
 using AstroPlanner.Application.DTOs.Requests;
 using AstroPlanner.Application.DTOs.Responses;
+using AstroPlanner.Application.Configurations.Settings;
+using AstroPlanner.Application.Exceptions;
 using AstroPlanner.Application.Interfaces.Repositories;
 using AstroPlanner.Application.Interfaces.Security;
 using AstroPlanner.Application.Interfaces.Services;
 using AstroPlanner.Application.Mappings;
 using AstroPlanner.Domain;
-using System.Security.Cryptography;
+using Microsoft.Extensions.Options;
 
 namespace AstroPlanner.Application.Services
 {
@@ -16,18 +18,21 @@ namespace AstroPlanner.Application.Services
         private readonly IPasswordHasher _passwordHasher;
         private readonly ITokenService _tokenService;
         private readonly ITokenRepository _tokenRepository;
+        private readonly JwtSettings _jwtSettings;
 
         public UserService(
             IUserRepository userRepository,
             IPasswordHasher passwordHasher,
             ITokenService tokenService,
-            ITokenRepository tokenRepository
+            ITokenRepository tokenRepository,
+            IOptions<JwtSettings> jwtOptions
             )
         {
             _userRepository = userRepository;
             _passwordHasher = passwordHasher;
             _tokenService = tokenService;
             _tokenRepository = tokenRepository;
+            _jwtSettings = jwtOptions.Value;
         }
 
         public async Task<UserDTO> GetUserByIdAsync(ulong id)
@@ -43,7 +48,7 @@ namespace AstroPlanner.Application.Services
             var existingUser = await _userRepository.GetUserByEmailAsync(request.Email);
             if (existingUser != null)
             {
-                throw new ArgumentException($"A user with the email '{request.Email}' already exists.");
+                throw new ConflictException($"A user with the email '{request.Email}' already exists.");
             }
 
             string passwordHash = _passwordHasher.HashPassword(request.Password);
@@ -69,10 +74,10 @@ namespace AstroPlanner.Application.Services
             var user = await _userRepository.GetUserByEmailAsync(request.Email);
 
             if (user == null) 
-                throw new ArgumentException($"Invalid authentication credentials.");
+                throw new InvalidCredentialsException($"Invalid authentication credentials.");
 
             if (!_passwordHasher.VerifyPassword(request.Password, user.PasswordHash)) 
-                throw new ArgumentException($"Invalid authentication credentials.");
+                throw new InvalidCredentialsException($"Invalid authentication credentials.");
 
             string accessToken = _tokenService.GenerateAccessToken(user.UserId);
 
@@ -83,7 +88,7 @@ namespace AstroPlanner.Application.Services
             {
                 UserId = user.UserId,
                 Token = refreshTokenString,
-                ExpiresAt = DateTime.UtcNow.AddDays(1),
+                ExpiresAt = DateTime.UtcNow.AddDays(_jwtSettings.RefreshTokenExpirationDays),
                 IsRevoked = false
             };
 
@@ -104,7 +109,10 @@ namespace AstroPlanner.Application.Services
         {
             UserRefreshToken? currentRefreshToken = await _tokenRepository.GetRefreshTokenAsync(token, userId);
 
-            if (currentRefreshToken == null) throw new ArgumentException("Invalid token");
+            if (currentRefreshToken == null)
+            {
+                throw new InvalidSessionException("Session is invalid or expired. Please sign in again.");
+            }
 
             if (currentRefreshToken.IsRevoked || currentRefreshToken.ReplacedByToken != null)
             {
@@ -112,14 +120,19 @@ namespace AstroPlanner.Application.Services
                 await _tokenRepository.RemoveAllTokensForUserAsync(tokens);
                 await _userRepository.SaveChangesAsync();
 
-                throw new ArgumentException("Security breach detected. Please log in again.");
+                throw new InvalidSessionException("Session is invalid or expired. Please sign in again.");
             }
 
-            if (!currentRefreshToken.IsActive) throw new ArgumentException("Session has been expired");
+            if (!currentRefreshToken.IsActive)
+            {
+                throw new InvalidSessionException("Session is invalid or expired. Please sign in again.");
+            }
 
             var user = await _userRepository.GetUserByIdAsync(userId);
             if (user == null)
-                throw new ArgumentException("User not found.");//NotFoundException
+            {
+                throw new InvalidSessionException("Session is invalid or expired. Please sign in again.");
+            }
 
 
             string newAcessToken = _tokenService.GenerateAccessToken(user.UserId);
@@ -130,7 +143,7 @@ namespace AstroPlanner.Application.Services
             {
                 UserId = userId,
                 Token = newRfreshTokenString,
-                ExpiresAt = DateTime.UtcNow.AddDays(1),
+                ExpiresAt = DateTime.UtcNow.AddDays(_jwtSettings.RefreshTokenExpirationDays),
                 IsRevoked = false,
                 ReplacedByToken = null
             };
@@ -148,6 +161,15 @@ namespace AstroPlanner.Application.Services
             };
 
             return (loginResponse, newRfreshTokenString);
+        }
+
+        public async Task LogoutAsync(string refreshToken)
+        {
+            var token = await _tokenRepository.GetRefreshTokenAsync(refreshToken);
+            if (token == null) return;
+
+            token.IsRevoked = true;
+            await _userRepository.SaveChangesAsync();
         }
 
     }

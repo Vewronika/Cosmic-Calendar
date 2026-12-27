@@ -1,4 +1,5 @@
 import { APP_CONFIG } from '@/services/config';
+import type { LoginResponse } from '@/types/auth';
 
 type ApiOptions = Omit<RequestInit, 'body'> & {
   body?: unknown;
@@ -22,9 +23,33 @@ function getProblemDetailsMessage(value: unknown): string | null {
   return null;
 }
 
+let refreshPromise: Promise<boolean> | null = null;
+
+async function refreshSession(): Promise<boolean> {
+  const response = await fetch(
+    `${APP_CONFIG.API.BASE_URL}${APP_CONFIG.API.ENDPOINTS.AUTH.REFRESH}`,
+    {
+      method: 'POST',
+      credentials: 'include',
+      headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+    }
+  );
+
+  if (response.status === 401){
+    window.dispatchEvent(new Event('session-expired'));
+    return false;
+  }
+  if (!response.ok) return false;
+
+  const data = (await response.json()) as LoginResponse;
+  localStorage.setItem('token', data.accessToken);
+  return true;
+}
+
 export async function apiFetch<T>(
   endpoint: string,
-  options: ApiOptions = {}
+  options: ApiOptions = {},
+  isRetry = false
 ): Promise<T> {
   const { body, headers: initialHeaders, ...requestOptions } = options;
 
@@ -45,6 +70,7 @@ export async function apiFetch<T>(
     `${APP_CONFIG.API.BASE_URL}${endpoint}`,
     {
       ...requestOptions,
+      credentials: 'include',
       headers,
       body:
         body === undefined || body === null
@@ -52,6 +78,14 @@ export async function apiFetch<T>(
           : JSON.stringify(body),
     }
   );
+
+  if(response.status === 401 && token && !isRetry && !endpoint.startsWith('/auth/')){
+    refreshPromise ??= refreshSession().finally(() => {refreshPromise = null;});
+
+    if(await refreshPromise){
+      return apiFetch<T>(endpoint, options, true);
+    }
+  }
 
   if (!response.ok) {
     const errorData: unknown = await response.json().catch(() => null);
